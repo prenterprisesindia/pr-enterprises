@@ -4,48 +4,30 @@ interface IconProps {
   className?: string;
 }
 
-/** Refined bespoke geometric emblem for PR Enterprises */
+/** Official PR Enterprises India logo */
 export const PRLogo: React.FC<{ variant?: 'light' | 'dark' }> = ({ variant = 'dark' }) => {
   const textColor = variant === 'light' ? 'text-[#F4F3E5]' : 'text-[#18231A]';
   const subColor = variant === 'light' ? 'text-[#E4EDCE]/80' : 'text-[#60695D]';
-  const badgeBg = variant === 'light' ? 'bg-[#E4EDCE]' : 'bg-[#31552C]';
-  const leafFill = variant === 'light' ? '#31552C' : '#E4EDCE';
-  const accentFill = '#E9A044';
 
   return (
     <span className="inline-flex items-center gap-3 select-none">
       <span
-        className={`flex h-10 w-10 items-center justify-center rounded-lg ${badgeBg} shrink-0 transition-transform duration-300 group-hover:scale-[1.03]`}
+        className={`flex h-11 w-11 items-center justify-center rounded-lg bg-white overflow-hidden shrink-0 border ${
+          variant === 'light' ? 'border-white/20 shadow-sm' : 'border-[#31552C]/12 shadow-xs'
+        }`}
       >
-        <svg viewBox="0 0 32 32" className="h-6 w-6" fill="none" aria-hidden="true">
-          <path
-            d="M16 27C16 27 7 22.2 7 13.5C7 9.4 10.6 6 16 5C21.4 6 25 9.4 25 13.5C25 22.2 16 27 16 27Z"
-            stroke={leafFill}
-            strokeWidth="1.8"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-          <path
-            d="M16 26V11"
-            stroke={leafFill}
-            strokeWidth="1.6"
-            strokeLinecap="round"
-          />
-          <path
-            d="M16 18L11.5 14.5M16 15L20.5 12"
-            stroke={leafFill}
-            strokeWidth="1.5"
-            strokeLinecap="round"
-          />
-          <circle cx="16" cy="8.5" r="2" fill={accentFill} />
-        </svg>
+        <img
+          src="/images/pr-logo.jpg"
+          alt="PR Enterprises India Logo"
+          className="h-full w-full object-contain p-0.5"
+        />
       </span>
       <span className="flex flex-col leading-none">
         <span className={`font-display text-[17px] font-bold tracking-tight ${textColor}`}>
           PR Enterprises
         </span>
         <span className={`text-[10.5px] font-medium uppercase tracking-[0.14em] mt-1 ${subColor}`}>
-          Agri Exports · India
+          India · Agri Exports
         </span>
       </span>
     </span>
