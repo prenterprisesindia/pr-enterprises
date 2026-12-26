@@ -17,9 +17,9 @@ export const PRLogo: React.FC<{ variant?: 'light' | 'dark' }> = ({ variant = 'da
         }`}
       >
         <img
-          src="/images/pr-logo.jpg"
+          src="/images/pr-logo.png"
           alt="PR Enterprises India Logo"
-          className="h-full w-full object-contain p-0.5"
+          className="h-full w-full object-contain p-1"
         />
       </span>
       <span className="flex flex-col leading-none">
