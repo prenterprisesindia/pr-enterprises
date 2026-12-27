@@ -1,15 +1,17 @@
 @import "tailwindcss";
 
 @theme {
-  --color-cream: #f4f3e5;
-  --color-agri-light: #e4edce;
-  --color-leaf: #789b42;
-  --color-forest: #31552c;
-  --color-forest-dark: #213b1e;
-  --color-gold: #e9a044;
-  --color-ink: #18231a;
-  --color-muted: #60695d;
-  --font-display: "Manrope", system-ui, -apple-system, sans-serif;
+  --color-cream: #f7f6ed;
+  --color-cream-soft: #fbfaf4;
+  --color-agri-light: #e1efc8;
+  --color-agri-card: #cde0aa;
+  --color-leaf: #5f8c32;
+  --color-forest: #1e3f1c;
+  --color-forest-dark: #152e14;
+  --color-gold: #c9973e;
+  --color-ink: #172716;
+  --color-muted: #4b5a49;
+  --font-display: "Lora", Georgia, serif;
   --font-sans: "Inter", system-ui, -apple-system, sans-serif;
 }
 
@@ -21,26 +23,20 @@
     background-color: var(--color-cream);
   }
 
-  h1, h2, h3, h4, h5, h6 {
+  h1, h2, h3 {
     font-family: var(--font-display);
-    letter-spacing: -0.02em;
+    letter-spacing: -0.015em;
   }
 }
 
-/* Subtle agricultural dot/botanical grain pattern for alternating organic sections */
 .bg-botanical-cream {
-  background-color: #f4f3e5;
-  background-image: radial-gradient(rgba(49, 85, 44, 0.055) 1px, transparent 1px);
-  background-size: 24px 24px;
+  background-color: #f7f6ed;
 }
 
 .bg-botanical-green {
-  background-color: #e4edce;
-  background-image: radial-gradient(rgba(49, 85, 44, 0.065) 1px, transparent 1px);
-  background-size: 26px 26px;
+  background-color: #e1efc8;
 }
 
-/* Hide scrollbars nicely for horizontal category strips on mobile */
 .no-scrollbar::-webkit-scrollbar {
   display: none;
 }
@@ -49,8 +45,7 @@
   scrollbar-width: none;
 }
 
-/* Accessible focus ring */
 *:focus-visible {
-  outline: 2px solid #789b42;
+  outline: 2px solid #5f8c32;
   outline-offset: 2px;
 }
