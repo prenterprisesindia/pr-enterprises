@@ -92,29 +92,25 @@ export const Header: React.FC = () => {
           : 'border-b border-[#111111]/8'
       }`}
     >
-      <div className="mx-auto max-w-[1360px] px-5 sm:px-8 lg:px-10 h-[70px] flex items-center justify-between gap-6">
-        {/* Left: Original PR Logo | Vertical Divider | PR ENTERPRISES INDIA */}
-        <Link
-          to="/"
-          className="inline-flex items-center gap-3.5 shrink-0 group focus-visible:rounded-sm"
-          aria-label="PR Enterprises India — Home"
-        >
-          <span className="h-9 w-11 flex items-center justify-center overflow-hidden shrink-0">
+      <div className="mx-auto max-w-[1360px] px-5 sm:px-8 lg:px-10 h-[72px] flex items-center justify-between gap-4">
+        {/* Left: Clean Navigation Links on Desktop, Brand on Mobile */}
+        <div className="flex items-center gap-6">
+          <Link
+            to="/"
+            className="inline-flex lg:hidden items-center gap-2.5 shrink-0"
+            aria-label="PR Enterprises India — Home"
+          >
             <img
               src="/images/pr-logo.png"
               alt="PR Enterprises Logo"
-              className="h-full w-full object-contain transition-transform duration-300 group-hover:scale-[1.03]"
+              className="h-8 w-10 object-contain"
             />
-          </span>
-          <span className="hidden sm:block h-6 w-px bg-[#111111]/20 shrink-0" aria-hidden="true" />
-          <span className="font-display text-[14px] sm:text-[15.5px] font-bold tracking-[0.04em] uppercase text-[#111111] whitespace-nowrap">
-            PR Enterprises India
-          </span>
-        </Link>
+            <span className="font-display text-[14px] font-bold tracking-[0.04em] uppercase text-[#111111]">
+              PR Enterprises
+            </span>
+          </Link>
 
-        {/* Right: Clean Navigation Links + Primary Forest-Green CTA */}
-        <div className="hidden lg:flex items-center gap-7 xl:gap-8">
-          <nav className="flex items-center gap-6 xl:gap-7" aria-label="Primary navigation">
+          <nav className="hidden lg:flex items-center gap-5 xl:gap-6" aria-label="Primary navigation">
             {navItems.map((item) => {
               const active = isActive(item.href);
               const isOpen = item.menu && openMenu === item.menu;
@@ -131,10 +127,10 @@ export const Header: React.FC = () => {
                       type="button"
                       onClick={() => navigate(item.href)}
                       aria-expanded={Boolean(isOpen)}
-                      className={`relative py-1 inline-flex items-center gap-1 text-[13.5px] font-semibold tracking-[-0.005em] transition-colors cursor-pointer whitespace-nowrap ${
+                      className={`relative py-1 inline-flex items-center gap-1 text-[13px] font-semibold tracking-[-0.005em] transition-colors cursor-pointer whitespace-nowrap ${
                         active || isOpen
-                          ? 'text-[#111111]'
-                          : 'text-[#111111]/72 hover:text-[#111111]'
+                          ? 'text-[#142D20]'
+                          : 'text-[#111111]/75 hover:text-[#142D20]'
                       }`}
                     >
                       <span>{item.label}</span>
@@ -159,10 +155,10 @@ export const Header: React.FC = () => {
                 <Link
                   key={item.label}
                   to={item.href}
-                  className={`relative py-1 text-[13.5px] font-semibold tracking-[-0.005em] transition-colors whitespace-nowrap ${
+                  className={`relative py-1 text-[13px] font-semibold tracking-[-0.005em] transition-colors whitespace-nowrap ${
                     active
-                      ? 'text-[#111111]'
-                      : 'text-[#111111]/72 hover:text-[#111111]'
+                      ? 'text-[#142D20]'
+                      : 'text-[#111111]/75 hover:text-[#142D20]'
                   }`}
                 >
                   {item.label}
@@ -177,34 +173,59 @@ export const Header: React.FC = () => {
               );
             })}
           </nav>
+        </div>
 
-          <div className="flex items-center gap-2.5">
-            {siteConfig.whatsappNumber && (
-              <a
-                href={`https://wa.me/${siteConfig.whatsappNumber.replace(/\D/g, '')}?text=${encodeURIComponent('Hello PR Enterprises, I would like to enquire about your agricultural products and export services.')}`}
-                target="_blank"
-                rel="noreferrer"
-                aria-label={`WhatsApp PR Enterprises (${siteConfig.phone || siteConfig.whatsappNumber})`}
-                title={`WhatsApp: ${siteConfig.phone || siteConfig.whatsappNumber}`}
-                className="inline-flex h-9 w-9 items-center justify-center rounded-md bg-[#25D366] text-white hover:bg-[#1fb858] transition-colors shrink-0"
-              >
-                <HeaderWhatsAppIcon className="w-5 h-5" />
-              </a>
-            )}
-            <Link
-              to="/login"
-              className="inline-flex items-center gap-1.5 rounded-md border border-[#142D20]/25 px-4 py-2.5 text-[13px] font-semibold text-[#142D20] hover:bg-[#E4EBDD]/60 transition-colors whitespace-nowrap"
+        {/* Center: Official PR Enterprises Logo */}
+        <Link
+          to="/"
+          className="hidden lg:inline-flex items-center gap-2.5 shrink-0 group"
+          aria-label="PR Enterprises India — Home"
+        >
+          <img
+            src="/images/pr-logo.png"
+            alt="PR Enterprises Logo"
+            className="h-9 w-11 object-contain transition-transform duration-300 group-hover:scale-[1.04]"
+          />
+          <span className="font-display text-[13.5px] font-bold tracking-[0.06em] uppercase text-[#111111] whitespace-nowrap">
+            PR Enterprises
+          </span>
+        </Link>
+
+        {/* Right: Phone + WhatsApp + Login + Pill CTA */}
+        <div className="hidden lg:flex items-center gap-2.5">
+          {siteConfig.phone && (
+            <a
+              href={`tel:${siteConfig.phone.replace(/\s+/g, '')}`}
+              className="hidden xl:inline-block text-[12.5px] font-semibold text-[#111111]/80 hover:text-[#142D20] whitespace-nowrap mr-1"
             >
-              <span>Login</span>
-            </Link>
-            <Link
-              to="/quote"
-              className="inline-flex items-center gap-2 rounded-md bg-[#142D20] px-5 py-2.5 text-[13px] font-semibold text-white hover:bg-[#0e2017] transition-colors whitespace-nowrap group"
+              {siteConfig.phone}
+            </a>
+          )}
+          {siteConfig.whatsappNumber && (
+            <a
+              href={`https://wa.me/${siteConfig.whatsappNumber.replace(/\D/g, '')}?text=${encodeURIComponent('Hello PR Enterprises, I would like to enquire about your agricultural products and export services.')}`}
+              target="_blank"
+              rel="noreferrer"
+              aria-label={`WhatsApp PR Enterprises (${siteConfig.phone || siteConfig.whatsappNumber})`}
+              title={`WhatsApp: ${siteConfig.phone || siteConfig.whatsappNumber}`}
+              className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-[#25D366] text-white hover:bg-[#1fb858] transition-colors shrink-0"
             >
-              <span>Request a Quote</span>
-              <ArrowRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-0.5" />
-            </Link>
-          </div>
+              <HeaderWhatsAppIcon className="w-4.5 h-4.5" />
+            </a>
+          )}
+          <Link
+            to="/login"
+            className="inline-flex items-center rounded-full border border-[#142D20]/25 px-4 py-2 text-[12.5px] font-semibold text-[#142D20] hover:bg-[#E4EBDD]/60 transition-colors whitespace-nowrap"
+          >
+            Login
+          </Link>
+          <Link
+            to="/quote"
+            className="inline-flex items-center gap-2 rounded-full bg-[#2D4722] px-5 py-2.5 text-[12.5px] font-semibold text-white hover:bg-[#142D20] transition-colors whitespace-nowrap group"
+          >
+            <span>Request a Quote</span>
+            <ArrowRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-0.5" />
+          </Link>
         </div>
 
         {/* Mobile Actions */}

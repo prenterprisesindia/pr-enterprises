@@ -190,36 +190,117 @@ export const HomePage: React.FC = () => {
       {/* 2. Refined Product Strip & Asymmetric Photographic Showcase */}
       <ProductShowcase />
 
-      {/* 3. Company Introduction — Pure-White Two-Column Editorial Band */}
-      <section aria-label="About PR Enterprises" className="bg-[#FFFFFF] py-18 sm:py-22 lg:py-26">
+      {/* 3. Organic-Luxury Approach Split + Buyer Trust Banner (Matching Reference) */}
+      <section aria-label="Our Approach — Quality in Every Detail" className="bg-[#FFFFFF] py-12 sm:py-16 lg:py-20">
         <div className="mx-auto max-w-[1360px] px-5 sm:px-8 lg:px-10">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start lg:items-center">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+            {/* Left Approach Copy & 3 Bottom Pillars */}
             <div className="lg:col-span-5">
-              <h2 className="font-display font-bold text-[#111111] text-[34px] sm:text-[42px] lg:text-[46px] leading-[1.06] tracking-[-0.03em]">
-                Indian Origins.
+              <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#2D4722]/75 mb-3">
+                Our Approach
+              </p>
+              <h2 className="font-display font-bold text-[#2D4722] text-[34px] sm:text-[42px] lg:text-[44px] leading-[1.06] tracking-[-0.025em] uppercase">
+                Quality in Every
                 <br />
-                Global Outlook.
+                Detail.
               </h2>
+              <p className="mt-4 text-[15.5px] leading-[1.65] text-[#525852]">
+                PR Enterprises connects international and domestic buyers with India&apos;s
+                five focused agricultural commodities through lot-level grading,
+                export-compliant packing, and transparent trade coordination.
+              </p>
+
+              <div className="mt-8 pt-6 border-t border-[#2D4722]/10 grid grid-cols-3 gap-4">
+                <div>
+                  <span className="inline-flex h-8 w-8 rounded-lg bg-[#E4EBDD] text-[#2D4722] items-center justify-center mb-2">
+                    <ShieldCheck className="w-4 h-4" />
+                  </span>
+                  <p className="text-[12px] font-semibold text-[#111111] leading-snug">
+                    Quality checks at every stage
+                  </p>
+                </div>
+                <div>
+                  <span className="inline-flex h-8 w-8 rounded-lg bg-[#E4EBDD] text-[#2D4722] items-center justify-center mb-2">
+                    <Layers className="w-4 h-4" />
+                  </span>
+                  <p className="text-[12px] font-semibold text-[#111111] leading-snug">
+                    Product-matched export packing
+                  </p>
+                </div>
+                <div>
+                  <span className="inline-flex h-8 w-8 rounded-lg bg-[#E4EBDD] text-[#2D4722] items-center justify-center mb-2">
+                    <Globe2 className="w-4 h-4" />
+                  </span>
+                  <p className="text-[12px] font-semibold text-[#111111] leading-snug">
+                    Origin-to-port coordination
+                  </p>
+                </div>
+              </div>
+
+              <div className="mt-7">
+                <Link
+                  to="/about"
+                  className="inline-flex items-center gap-2 rounded-full bg-[#2D4722] px-5 py-2.5 text-[13px] font-semibold text-white hover:bg-[#142D20] transition-colors group"
+                >
+                  <span>Discover Our Company</span>
+                  <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5" />
+                </Link>
+              </div>
             </div>
 
-            <div className="lg:col-span-7 lg:border-l lg:border-[#111111]/12 lg:pl-12">
-              <p className="text-[16px] sm:text-[17.5px] leading-[1.68] text-[#111111]/82 max-w-[640px]">
-                PR Enterprises connects international and domestic buyers with India&apos;s
-                agricultural products, including grapes, pomegranates, onions, turmeric and
-                chillies.
-              </p>
-              <p className="mt-4 text-[16px] sm:text-[17.5px] leading-[1.68] text-[#525852] max-w-[640px]">
-                Our focus is on professional export coordination, product quality and long-term
-                commercial relationships.
-              </p>
-              <Link
-                to="/about"
-                className="mt-7 inline-flex items-center gap-2 pb-1 border-b border-[#111111] text-[14px] font-semibold text-[#111111] hover:text-[#142D20] hover:border-[#C51E28] transition-colors group"
-              >
-                <span>Discover Our Company</span>
-                <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" />
-              </Link>
+            {/* Right Rounded Operational Photograph + Floating Info Card */}
+            <div className="lg:col-span-7 relative">
+              <div className="relative rounded-2xl overflow-hidden bg-[#E4EBDD] border border-[#2D4722]/10">
+                <img
+                  src="/images/about-sorting.jpg"
+                  alt="PR Enterprises sorting, grading and export preparation line"
+                  className="w-full h-[320px] sm:h-[400px] lg:h-[430px] object-cover"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#1F3316]/65 via-transparent to-transparent" />
+
+                <Link
+                  to="/infrastructure"
+                  className="absolute bottom-5 left-5 inline-flex items-center gap-3 text-white group"
+                >
+                  <span className="h-11 w-11 rounded-full bg-white/95 text-[#2D4722] flex items-center justify-center shadow-md group-hover:scale-105 transition-transform">
+                    <ArrowRight className="w-4 h-4" />
+                  </span>
+                  <span className="text-[13px] font-semibold leading-tight">
+                    Explore Sorting &amp;
+                    <br />
+                    Infrastructure
+                  </span>
+                </Link>
+
+                <div className="hidden sm:block absolute bottom-5 right-5 rounded-xl bg-white/92 backdrop-blur-md border border-[#2D4722]/10 px-4 py-3 shadow-sm max-w-[210px]">
+                  <p className="text-[10.5px] font-bold uppercase tracking-[0.14em] text-[#2D4722]/75">
+                    Sourcing Network
+                  </p>
+                  <p className="font-display text-[17px] font-bold text-[#2D4722] mt-0.5">
+                    Nashik · Sangli · Manmad
+                  </p>
+                </div>
+              </div>
             </div>
+          </div>
+
+          {/* Rounded Dark Olive-Green Buyer Trust Banner */}
+          <div className="mt-8 rounded-2xl bg-[#2D4722] text-white px-6 py-7 sm:px-10 sm:py-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+            <div>
+              <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#E4EBDD]/75">
+                Built For Global &amp; Domestic Trade
+              </p>
+              <h3 className="font-display text-[20px] sm:text-[24px] font-bold text-white mt-1">
+                International Importers · Wholesale Distributors · Supermarkets · Food Processors
+              </h3>
+            </div>
+            <Link
+              to="/quote"
+              className="inline-flex items-center gap-2 rounded-full bg-white text-[#2D4722] hover:bg-[#E4EBDD] px-6 py-3 text-[13.5px] font-semibold transition-colors shrink-0 w-fit"
+            >
+              <span>Become a Partner</span>
+              <ArrowRight className="w-4 h-4" />
+            </Link>
           </div>
         </div>
       </section>
