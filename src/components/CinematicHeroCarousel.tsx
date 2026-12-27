@@ -90,7 +90,7 @@ export const CinematicHeroCarousel: React.FC = () => {
       aria-label="Grown in India. Ready for the World."
       tabIndex={0}
       onKeyDown={handleKeyDown}
-      className="relative w-full h-[540px] sm:h-[600px] lg:h-[640px] overflow-hidden bg-[#FFFFFF]"
+      className="relative w-full min-h-[580px] sm:min-h-[630px] lg:min-h-[680px] overflow-hidden bg-[#FFFFFF] flex"
     >
       {/* Full-Bleed Right-Weighted Widescreen Photography */}
       <div className="absolute inset-0 lg:left-[18%]">
@@ -143,7 +143,7 @@ export const CinematicHeroCarousel: React.FC = () => {
       />
 
       {/* FIXED Foreground Copy, CTAs & Minimal Controls */}
-      <div className="relative z-10 mx-auto max-w-[1360px] h-full px-5 sm:px-8 lg:px-10 flex flex-col justify-between py-10 sm:py-14 lg:py-[56px]">
+      <div className="relative z-10 mx-auto max-w-[1360px] w-full px-5 sm:px-8 lg:px-10 flex flex-col justify-between gap-8 py-10 sm:py-12 lg:py-14">
         <div className="my-auto max-w-[560px]">
           <div className="inline-flex items-center gap-2.5 rounded-full bg-[#E4EBDD]/90 border border-[#142D20]/15 px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-[0.16em] text-[#142D20] mb-5">
             <span className="h-2 w-2 rounded-full bg-[#C51E28]" />
