@@ -6,7 +6,6 @@ import {
   Phone,
   Mail,
   MapPin,
-  MessageCircle,
   CheckCircle2,
   Loader2,
   AlertCircle,
@@ -743,7 +742,6 @@ export const EnquiryAndFooter: React.FC<EnquiryAndFooterProps> = ({
               rel={siteConfig.whatsappNumber ? 'noreferrer' : undefined}
               className="inline-flex items-center gap-2 rounded-md border border-[#E4EDCE]/50 px-7 py-3.5 text-[15px] font-semibold text-[#F4F3E5] hover:bg-[#E4EDCE] hover:text-[#18231A] transition-colors"
             >
-              <MessageCircle className="w-4 h-4" />
               Connect on WhatsApp
             </a>
           </div>
@@ -853,7 +851,7 @@ export const EnquiryAndFooter: React.FC<EnquiryAndFooterProps> = ({
         title="Connect on WhatsApp"
         className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-40 h-12 w-12 sm:h-14 sm:w-14 rounded-full bg-[#25D366] hover:bg-[#1fb858] text-white shadow-xl flex items-center justify-center transition-transform duration-200 hover:scale-105"
       >
-        <MessageCircle className="w-7 h-7 fill-white/15" />
+        <span className="text-[13px] font-bold">WA</span>
       </a>
         </>
       )}

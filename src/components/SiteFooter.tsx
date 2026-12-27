@@ -1,5 +1,16 @@
 import React, { useState, useEffect } from 'react';
-import { Linkedin, Instagram, Facebook, Youtube, MessageCircle, Mail, Phone, MapPin } from 'lucide-react';
+import { Linkedin, Instagram, Facebook, Youtube, Mail, Phone, MapPin } from 'lucide-react';
+
+const WhatsAppLogo: React.FC<{ className?: string }> = ({ className = 'w-6 h-6' }) => (
+  <svg
+    viewBox="0 0 32 32"
+    fill="currentColor"
+    aria-hidden="true"
+    className={className}
+  >
+    <path d="M16.01 2.67C8.65 2.67 2.67 8.64 2.67 16c0 2.35.61 4.64 1.78 6.66L2.56 29.5l7.01-1.84A13.28 13.28 0 0 0 16.01 29.33c7.36 0 13.33-5.97 13.33-13.33 0-3.56-1.39-6.91-3.91-9.42a13.25 13.25 0 0 0-9.42-3.91zm0 24.44c-1.99 0-3.94-.54-5.64-1.55l-.4-.24-4.16 1.09 1.11-4.05-.26-.42A11.04 11.04 0 0 1 4.9 16c0-6.13 4.98-11.11 11.11-11.11 2.97 0 5.76 1.16 7.86 3.26a11.05 11.05 0 0 1 3.25 7.86c0 6.13-4.98 11.1-11.11 11.1zm6.09-8.32c-.33-.17-1.98-.98-2.29-1.09-.31-.11-.53-.17-.75.17-.22.33-.86 1.09-1.06 1.31-.19.22-.39.25-.72.08-.33-.17-1.41-.52-2.68-1.66-.99-.88-1.66-1.97-1.85-2.3-.19-.33-.02-.51.15-.68.15-.15.33-.39.5-.58.17-.19.22-.33.33-.56.11-.22.06-.42-.03-.58-.08-.17-.75-1.81-1.03-2.48-.27-.65-.55-.56-.75-.57h-.64c-.22 0-.58.08-.89.42-.31.33-1.17 1.14-1.17 2.78 0 1.64 1.2 3.22 1.36 3.44.17.22 2.35 3.59 5.7 5.03.8.34 1.42.55 1.9.7.8.25 1.53.22 2.1.13.64-.1 1.98-.81 2.26-1.59.28-.78.28-1.45.19-1.59-.08-.14-.31-.22-.64-.39z" />
+  </svg>
+);
 import { siteConfig } from '../data/siteData';
 import { Link } from '../lib/router';
 import { supabase } from '../lib/supabase';
@@ -197,9 +208,9 @@ export const SiteFooter: React.FC = () => {
         rel={siteConfig.whatsappNumber ? 'noreferrer' : undefined}
         aria-label="Connect with PR Enterprises on WhatsApp"
         title="Connect on WhatsApp"
-        className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-40 h-12 w-12 sm:h-13 sm:w-13 rounded-full bg-[#25D366] hover:bg-[#1fb858] text-white shadow-xl flex items-center justify-center transition-transform duration-200 hover:scale-105"
+        className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-40 h-13 w-13 rounded-full bg-[#25D366] hover:bg-[#1fb858] text-white shadow-xl flex items-center justify-center transition-transform duration-200 hover:scale-105"
       >
-        <MessageCircle className="w-6 h-6 fill-white/15" />
+        <WhatsAppLogo className="w-7 h-7" />
       </Link>
     </>
   );
