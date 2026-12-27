@@ -1,40 +1,107 @@
 @import "tailwindcss";
 
 @theme {
-  --color-cream: #f7f6ed;
-  --color-cream-soft: #fbfaf4;
-  --color-agri-light: #e1efc8;
-  --color-agri-card: #cde0aa;
-  --color-leaf: #5f8c32;
-  --color-forest: #1e3f1c;
-  --color-forest-dark: #152e14;
-  --color-gold: #c9973e;
-  --color-ink: #172716;
-  --color-muted: #4b5a49;
-  --font-display: "Lora", Georgia, serif;
-  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  /* Approved Pure-White Global Design System (No Cream, Beige, or Ivory) */
+  --color-pure-white: #ffffff;
+  --color-carbon: #111111;
+  --color-forest: #142d20;
+  --color-forest-hover: #0e2017;
+  --color-sage: #e4ebdd;
+  --color-brand-red: #c51e28;
+  --color-ink-muted: #525852;
+  --color-hairline: rgba(17, 17, 17, 0.1);
+
+  /* Remap legacy aliases cleanly to Pure White / Sage (zero cream/ivory) */
+  --color-cream: #ffffff;
+  --color-cream-soft: #ffffff;
+  --color-agri-light: #e4ebdd;
+  --color-leaf: #142d20;
+  --color-gold: #c51e28;
+  --color-ink: #111111;
+  --color-muted: #525852;
+
+  /* Typography — Manrope */
+  --font-display: "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-sans: "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
     font-family: var(--font-sans);
-    color: var(--color-ink);
-    background-color: var(--color-cream);
+    color: var(--color-carbon);
+    background-color: var(--color-pure-white);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
   }
 
-  h1, h2, h3 {
+  body {
+    background-color: #ffffff;
+    color: #111111;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
     font-family: var(--font-display);
+    letter-spacing: -0.03em;
+    color: #111111;
+  }
+
+  h1 {
+    font-weight: 700;
+    line-height: 1.04;
+  }
+
+  h2 {
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.025em;
+  }
+
+  h3 {
+    font-weight: 600;
+    line-height: 1.22;
     letter-spacing: -0.015em;
+  }
+
+  p {
+    line-height: 1.62;
   }
 }
 
+.surface-white {
+  background-color: #ffffff;
+}
+
+.surface-sage {
+  background-color: #e4ebdd;
+}
+
+.surface-forest {
+  background-color: #142d20;
+  color: #ffffff;
+}
+
+.surface-carbon {
+  background-color: #111111;
+  color: #ffffff;
+}
+
+/* Override any legacy background helpers so zero cream/ivory appears */
 .bg-botanical-cream {
-  background-color: #f7f6ed;
+  background-color: #ffffff;
 }
 
 .bg-botanical-green {
-  background-color: #e1efc8;
+  background-color: #e4ebdd;
+}
+
+.eyebrow {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #142d20;
 }
 
 .no-scrollbar::-webkit-scrollbar {
@@ -46,6 +113,16 @@
 }
 
 *:focus-visible {
-  outline: 2px solid #5f8c32;
+  outline: 2px solid #142d20;
   outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
 }

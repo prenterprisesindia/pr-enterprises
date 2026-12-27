@@ -169,11 +169,6 @@ export const GalleryAndLocations: React.FC<GalleryAndLocationsProps> = ({ onlySe
               </button>
             ))}
           </div>
-
-          <p className="mt-4 text-[12.5px] text-[#60695D]">
-            Note: Representative agricultural photography is displayed during the Phase 1 design
-            preview and will be replaced with verified PR Enterprises photography where required.
-          </p>
         </div>
       </section>
       )}
@@ -228,7 +223,7 @@ export const GalleryAndLocations: React.FC<GalleryAndLocationsProps> = ({ onlySe
                 Regional Presence
               </p>
               <h2 className="font-display text-[34px] sm:text-[42px] font-bold leading-[1.12] text-[#18231A]">
-                Find Us. Connect With Us.
+                Maharashtra Regional Hubs.
               </h2>
               <p className="mt-3 text-[15.5px] leading-relaxed text-[#60695D]">
                 Operating across key Maharashtra agricultural centers including Nashik, Sangli,
@@ -318,20 +313,28 @@ export const GalleryAndLocations: React.FC<GalleryAndLocationsProps> = ({ onlySe
                   across Maharashtra and India. Exact street addresses are shared directly upon
                   enquiry.
                 </p>
-                <div className="pt-2 flex flex-wrap gap-4 text-[12.5px] text-[#31552C] font-medium">
-                  <span className="inline-flex items-center gap-1.5">
-                    <Phone className="w-3.5 h-3.5 text-[#789B42]" />
-                    {siteConfig.phone ?? 'Phone pending'}
-                  </span>
-                  <span className="inline-flex items-center gap-1.5">
-                    <Mail className="w-3.5 h-3.5 text-[#789B42]" />
-                    {siteConfig.email ?? 'Email pending'}
-                  </span>
-                  <span className="inline-flex items-center gap-1.5">
-                    <Clock className="w-3.5 h-3.5 text-[#789B42]" />
-                    {siteConfig.businessHours ?? 'Hours on enquiry'}
-                  </span>
-                </div>
+                {(siteConfig.phone || siteConfig.email || siteConfig.businessHours) && (
+                  <div className="pt-2 flex flex-wrap gap-4 text-[12.5px] text-[#31552C] font-medium">
+                    {siteConfig.phone && (
+                      <span className="inline-flex items-center gap-1.5">
+                        <Phone className="w-3.5 h-3.5 text-[#789B42]" />
+                        {siteConfig.phone}
+                      </span>
+                    )}
+                    {siteConfig.email && (
+                      <span className="inline-flex items-center gap-1.5">
+                        <Mail className="w-3.5 h-3.5 text-[#789B42]" />
+                        {siteConfig.email}
+                      </span>
+                    )}
+                    {siteConfig.businessHours && (
+                      <span className="inline-flex items-center gap-1.5">
+                        <Clock className="w-3.5 h-3.5 text-[#789B42]" />
+                        {siteConfig.businessHours}
+                      </span>
+                    )}
+                  </div>
+                )}
               </div>
             </div>
 

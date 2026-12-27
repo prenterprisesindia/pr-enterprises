@@ -18,6 +18,7 @@ import {
 } from 'lucide-react';
 import { images, siteConfig, featuredProducts } from '../data/siteData';
 import { PRLogo } from './AgriculturalIcons';
+import { submitEnquiry } from '../lib/supabase';
 
 interface EnquiryAndFooterProps {
   prefilledProduct: string;
@@ -59,6 +60,7 @@ export const EnquiryAndFooter: React.FC<EnquiryAndFooterProps> = ({
 
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [submittedRef, setSubmittedRef] = useState<string | null>(null);
   const [previewSummary, setPreviewSummary] = useState<{
     fullName: string;
     companyName: string;
@@ -108,35 +110,57 @@ export const EnquiryAndFooter: React.FC<EnquiryAndFooterProps> = ({
     setStep(2);
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError(null);
+    setSubmittedRef(null);
 
     if (!form.fullName.trim() || !form.companyName.trim() || !form.email.trim()) {
       setError('Please complete your full name, company name, and business email.');
       return;
     }
+    if (!/^\S+@\S+\.\S+$/.test(form.email.trim())) {
+      setError('Please enter a valid business email address.');
+      return;
+    }
     if (!form.consent) {
-      setError('Please confirm privacy consent to review your enquiry details.');
+      setError('Please confirm privacy consent to submit your enquiry.');
       return;
     }
 
+    const volume = form.customQuantity.trim() || selectedVolume;
     setSubmitting(true);
-    window.setTimeout(() => {
-      setSubmitting(false);
+    try {
+      const res = await submitEnquiry({
+        full_name: form.fullName,
+        company_name: form.companyName,
+        business_email: form.email,
+        phone: form.phone,
+        country: form.country.trim() || 'Not specified',
+        buyer_type: form.buyerType,
+        product_required: selectedProducts.join(', '),
+        required_quantity: volume,
+        additional_requirements: form.requirements,
+      });
+      setSubmittedRef(res.referenceCode);
       setPreviewSummary({
         fullName: form.fullName,
         companyName: form.companyName,
         buyerType: form.buyerType,
         products: selectedProducts,
-        volume: form.customQuantity.trim() || selectedVolume,
+        volume,
         country: form.country.trim() || 'To be confirmed',
       });
-    }, 450);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Unable to submit enquiry. Please try again.');
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   const resetEnquiry = () => {
     setPreviewSummary(null);
+    setSubmittedRef(null);
     setStep(1);
     setError(null);
   };
@@ -220,35 +244,39 @@ export const EnquiryAndFooter: React.FC<EnquiryAndFooterProps> = ({
                 </div>
               </div>
 
-              {/* Compact Contact Channels */}
+              {/* Compact Contact Channels (Hide unconfigured entries) */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <div className="rounded-lg bg-[#F4F3E5] border border-[#31552C]/10 p-3.5 flex items-center gap-3">
-                  <Phone className="w-4 h-4 text-[#31552C] shrink-0" />
-                  <div className="min-w-0">
-                    <p className="text-[10.5px] font-semibold uppercase tracking-[0.1em] text-[#789B42]">
-                      Phone
-                    </p>
-                    <p className="text-[13px] font-medium text-[#18231A] truncate">
-                      {siteConfig.phone ?? 'Pending verification'}
-                    </p>
+                {siteConfig.phone && (
+                  <div className="rounded-lg bg-[#F4F3E5] border border-[#31552C]/10 p-3.5 flex items-center gap-3">
+                    <Phone className="w-4 h-4 text-[#31552C] shrink-0" />
+                    <div className="min-w-0">
+                      <p className="text-[10.5px] font-semibold uppercase tracking-[0.1em] text-[#789B42]">
+                        Phone
+                      </p>
+                      <p className="text-[13px] font-medium text-[#18231A] truncate">
+                        {siteConfig.phone}
+                      </p>
+                    </div>
                   </div>
-                </div>
-                <div className="rounded-lg bg-[#F4F3E5] border border-[#31552C]/10 p-3.5 flex items-center gap-3">
-                  <Mail className="w-4 h-4 text-[#31552C] shrink-0" />
-                  <div className="min-w-0">
-                    <p className="text-[10.5px] font-semibold uppercase tracking-[0.1em] text-[#789B42]">
-                      Email
-                    </p>
-                    <p className="text-[13px] font-medium text-[#18231A] truncate">
-                      {siteConfig.email ?? 'Pending verification'}
-                    </p>
+                )}
+                {siteConfig.email && (
+                  <div className="rounded-lg bg-[#F4F3E5] border border-[#31552C]/10 p-3.5 flex items-center gap-3">
+                    <Mail className="w-4 h-4 text-[#31552C] shrink-0" />
+                    <div className="min-w-0">
+                      <p className="text-[10.5px] font-semibold uppercase tracking-[0.1em] text-[#789B42]">
+                        Email
+                      </p>
+                      <p className="text-[13px] font-medium text-[#18231A] truncate">
+                        {siteConfig.email}
+                      </p>
+                    </div>
                   </div>
-                </div>
+                )}
                 <div className="rounded-lg bg-[#F4F3E5] border border-[#31552C]/10 p-3.5 flex items-center gap-3 sm:col-span-2">
                   <MapPin className="w-4 h-4 text-[#31552C] shrink-0" />
                   <div className="min-w-0">
                     <p className="text-[10.5px] font-semibold uppercase tracking-[0.1em] text-[#789B42]">
-                      Origin &amp; Location
+                      Origin &amp; Regional Hubs
                     </p>
                     <p className="text-[13px] font-medium text-[#18231A] truncate">
                       {siteConfig.registeredOffice ?? 'Nashik · Sangli · Manmad, Maharashtra'}
@@ -329,13 +357,16 @@ export const EnquiryAndFooter: React.FC<EnquiryAndFooterProps> = ({
                       <CheckCircle2 className="w-8 h-8" />
                     </div>
                     <h3 className="font-display text-[26px] font-bold text-[#18231A]">
-                      Form Validated (Phase 1 Preview)
+                      Quotation Request Submitted
                     </h3>
                     <p className="mt-2.5 text-[15px] leading-relaxed text-[#60695D]">
                       Thank you, <strong className="text-[#18231A]">{previewSummary.fullName}</strong>{' '}
-                      ({previewSummary.companyName}). Backend database storage and live email
-                      notifications will be connected in Phase 3, so this enquiry was not sent to a
-                      mail server yet.
+                      ({previewSummary.companyName}). Your commercial enquiry has been recorded under
+                      reference{' '}
+                      <code className="font-bold text-[#142D20] bg-[#E4EBDD] px-2 py-0.5 rounded">
+                        {submittedRef}
+                      </code>
+                      .
                     </p>
 
                     <div className="mt-6 rounded-xl bg-[#F4F3E5] border border-[#31552C]/12 p-5 space-y-2.5 text-[14px]">
@@ -780,8 +811,8 @@ export const EnquiryAndFooter: React.FC<EnquiryAndFooterProps> = ({
                 Contact
               </h3>
               <ul className="space-y-2.5 text-[14px] text-[#E4EDCE]/80">
-                <li>{siteConfig.phone ?? 'Phone pending verification'}</li>
-                <li>{siteConfig.email ?? 'Email pending verification'}</li>
+                {siteConfig.phone && <li>{siteConfig.phone}</li>}
+                {siteConfig.email && <li>{siteConfig.email}</li>}
                 <li>{siteConfig.registeredOffice ?? 'Nashik · Sangli · Manmad, India'}</li>
                 <li>
                   <a href="#locations" className="hover:text-white transition-colors underline underline-offset-4">

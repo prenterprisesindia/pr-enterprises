@@ -1,10 +1,18 @@
 import React from 'react';
-import { Linkedin, Instagram, Facebook, Youtube, MessageCircle } from 'lucide-react';
+import { Linkedin, Instagram, Facebook, Youtube, MessageCircle, Mail, Phone, MapPin } from 'lucide-react';
 import { siteConfig } from '../data/siteData';
 import { Link } from '../lib/router';
 
 export const SiteFooter: React.FC = () => {
   const currentYear = new Date().getFullYear();
+
+  const configuredSocial = [
+    { label: 'LinkedIn', href: siteConfig.social.linkedin, Icon: Linkedin },
+    { label: 'Instagram', href: siteConfig.social.instagram, Icon: Instagram },
+    { label: 'Facebook', href: siteConfig.social.facebook, Icon: Facebook },
+    { label: 'YouTube', href: siteConfig.social.youtube, Icon: Youtube },
+  ].filter((item): item is { label: string; href: string; Icon: typeof Linkedin } => Boolean(item.href));
+
   const whatsappText = encodeURIComponent(
     'Hello PR Enterprises, I would like to enquire about your agricultural products and export services.'
   );
@@ -12,102 +20,141 @@ export const SiteFooter: React.FC = () => {
     ? `https://wa.me/${siteConfig.whatsappNumber.replace(/\D/g, '')}?text=${whatsappText}`
     : '/quote';
 
-  const socialItems = [
-    { label: 'LinkedIn', href: siteConfig.social.linkedin, Icon: Linkedin },
-    { label: 'Instagram', href: siteConfig.social.instagram, Icon: Instagram },
-    { label: 'Facebook', href: siteConfig.social.facebook, Icon: Facebook },
-    { label: 'YouTube', href: siteConfig.social.youtube, Icon: Youtube },
-  ];
-
   return (
     <>
-      <footer className="bg-[#1E3F1C] text-[#F4F3E5]">
-        <div className="mx-auto max-w-[1320px] px-4 sm:px-6 lg:px-8 py-12">
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-8 lg:gap-0 items-start">
-            {/* Col 1: White PR Mark + Brand */}
-            <div className="lg:col-span-4 lg:pr-8 flex items-center gap-4 lg:border-r lg:border-white/15">
-              <Link to="/" className="inline-flex items-center gap-4 group">
-                <span className="h-12 w-12 rounded-md bg-white flex items-center justify-center overflow-hidden shrink-0">
+      <footer className="bg-[#142D20] text-[#FFFFFF]">
+        <div className="mx-auto max-w-[1360px] px-5 sm:px-8 lg:px-10 pt-14 pb-10">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-white/12">
+            {/* Brand & Company Overview */}
+            <div className="lg:col-span-4">
+              <Link to="/" className="inline-flex items-center gap-3.5">
+                <span className="h-11 w-11 rounded-md bg-white flex items-center justify-center overflow-hidden shrink-0">
                   <img
                     src="/images/pr-logo.png"
                     alt="PR Enterprises Logo"
-                    className="h-full w-full object-contain p-1"
+                    className="h-full w-full object-contain p-0.5"
                   />
                 </span>
-                <div>
-                  <p className="font-display text-[20px] font-bold text-white leading-tight">
-                    PR Enterprises
-                  </p>
-                  <p className="text-[12px] text-[#E4EDCE]/80 mt-0.5">
-                    Indian Agricultural Products &amp; Spices Exporter
-                  </p>
-                </div>
+                <span className="font-display text-[17px] font-bold tracking-[0.04em] uppercase text-white">
+                  PR Enterprises India
+                </span>
               </Link>
+              <p className="mt-4 text-[13.5px] leading-relaxed text-[#E4EBDD]/78 max-w-[300px]">
+                Exporter of grapes, pomegranates, red onions, turmeric and green chillies from
+                India to domestic and global commercial buyers.
+              </p>
+
+              {/* Show Social Media Links only when official URLs are configured */}
+              {configuredSocial.length > 0 && (
+                <div className="mt-5 flex items-center gap-2.5">
+                  {configuredSocial.map(({ label, href, Icon }) => (
+                    <a
+                      key={label}
+                      href={href}
+                      target="_blank"
+                      rel="noreferrer"
+                      aria-label={label}
+                      className="h-8 w-8 rounded border border-white/25 text-white hover:bg-white hover:text-[#142D20] flex items-center justify-center transition-colors"
+                    >
+                      <Icon className="w-4 h-4" />
+                    </a>
+                  ))}
+                </div>
+              )}
             </div>
 
-            {/* Col 2: Quick Links */}
-            <div className="lg:col-span-2 lg:px-7">
-              <h3 className="text-[13px] font-bold text-white mb-3">Quick Links</h3>
-              <ul className="space-y-2 text-[13px] text-[#E4EDCE]/80">
-                <li><Link to="/" className="hover:text-white transition-colors">Home</Link></li>
-                <li><Link to="/about" className="hover:text-white transition-colors">About Us</Link></li>
-                <li><Link to="/products" className="hover:text-white transition-colors">Products</Link></li>
-                <li><Link to="/infrastructure" className="hover:text-white transition-colors">Infrastructure</Link></li>
+            {/* Products */}
+            <div className="lg:col-span-2">
+              <h3 className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#E4EBDD]/65 mb-4">
+                Products
+              </h3>
+              <ul className="space-y-2.5 text-[13.5px] text-white/85">
+                <li><Link to="/products/grapes" className="hover:text-white transition-colors">Grapes</Link></li>
+                <li><Link to="/products/pomegranates" className="hover:text-white transition-colors">Pomegranates</Link></li>
+                <li><Link to="/products/onions" className="hover:text-white transition-colors">Red Onions</Link></li>
+                <li><Link to="/products/turmeric" className="hover:text-white transition-colors">Turmeric</Link></li>
+                <li><Link to="/products/chillies" className="hover:text-white transition-colors">Green Chillies</Link></li>
               </ul>
             </div>
 
-            {/* Col 3: Export */}
-            <div className="lg:col-span-2 lg:px-7">
-              <h3 className="text-[13px] font-bold text-white mb-3">Export</h3>
-              <ul className="space-y-2 text-[13px] text-[#E4EDCE]/80">
+            {/* Export Solutions */}
+            <div className="lg:col-span-2">
+              <h3 className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#E4EBDD]/65 mb-4">
+                Export Solutions
+              </h3>
+              <ul className="space-y-2.5 text-[13.5px] text-white/85">
                 <li><Link to="/export-solutions" className="hover:text-white transition-colors">Export Process</Link></li>
-                <li><Link to="/locations" className="hover:text-white transition-colors">Our Locations</Link></li>
+                <li><Link to="/infrastructure" className="hover:text-white transition-colors">Infrastructure</Link></li>
+                <li><Link to="/export-solutions" className="hover:text-white transition-colors">Quality &amp; Compliance</Link></li>
+                <li><Link to="/quote" className="hover:text-white transition-colors">Request a Quote</Link></li>
+              </ul>
+            </div>
+
+            {/* Quick Navigation */}
+            <div className="lg:col-span-2">
+              <h3 className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#E4EBDD]/65 mb-4">
+                Quick Links
+              </h3>
+              <ul className="space-y-2.5 text-[13.5px] text-white/85">
+                <li><Link to="/" className="hover:text-white transition-colors">Home</Link></li>
+                <li><Link to="/about" className="hover:text-white transition-colors">Company</Link></li>
+                <li><Link to="/gallery" className="hover:text-white transition-colors">Gallery</Link></li>
                 <li><Link to="/faq" className="hover:text-white transition-colors">FAQ</Link></li>
                 <li><Link to="/locations" className="hover:text-white transition-colors">Contact</Link></li>
               </ul>
             </div>
 
-            {/* Col 4: Connect With Us */}
-            <div className="lg:col-span-2 lg:px-7 lg:border-l lg:border-white/15">
-              <h3 className="text-[13px] font-bold text-white mb-3">Connect With Us</h3>
-              <div className="flex items-center gap-2.5">
-                {socialItems.map(({ label, href, Icon }) => (
-                  <a
-                    key={label}
-                    href={href || '#'}
-                    target={href ? '_blank' : undefined}
-                    rel={href ? 'noreferrer' : undefined}
-                    aria-label={label}
-                    onClick={
-                      href
-                        ? undefined
-                        : (e) => {
-                            e.preventDefault();
-                          }
-                    }
-                    className={`h-8 w-8 rounded bg-white text-[#1E3F1C] flex items-center justify-center transition-colors ${
-                      href ? 'hover:bg-[#E1EFC8]' : 'opacity-85 hover:opacity-100'
-                    }`}
-                    title={href ? label : `${label} — Link pending verification`}
-                  >
-                    <Icon className="w-4 h-4" />
-                  </a>
-                ))}
-              </div>
+            {/* Contact & Business Locations (Hide Unconfigured Channels) */}
+            <div className="lg:col-span-2">
+              <h3 className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#E4EBDD]/65 mb-4">
+                Locations
+              </h3>
+              <ul className="space-y-2.5 text-[13.5px] text-white/85">
+                <li className="flex items-start gap-2">
+                  <MapPin className="w-4 h-4 text-[#E4EBDD]/70 shrink-0 mt-0.5" />
+                  <span>Maharashtra, India<br /><span className="text-[12px] text-white/65">Nashik · Sangli · Manmad</span></span>
+                </li>
+                {siteConfig.phone && (
+                  <li>
+                    <a href={`tel:${siteConfig.phone}`} className="inline-flex items-center gap-2 hover:text-white">
+                      <Phone className="w-3.5 h-3.5 text-[#E4EBDD]/70" />
+                      {siteConfig.phone}
+                    </a>
+                  </li>
+                )}
+                {siteConfig.email && (
+                  <li>
+                    <a href={`mailto:${siteConfig.email}`} className="inline-flex items-center gap-2 hover:text-white">
+                      <Mail className="w-3.5 h-3.5 text-[#E4EBDD]/70" />
+                      {siteConfig.email}
+                    </a>
+                  </li>
+                )}
+              </ul>
             </div>
+          </div>
 
-            {/* Col 5: Credit */}
-            <div className="lg:col-span-2 lg:pl-7 lg:pr-14 lg:border-l lg:border-white/15 text-[12px] text-[#E4EDCE]/75 space-y-1">
-              <p>Designed &amp; Developed by</p>
-              <a
-                href="https://www.uxgstudio.in"
-                target="_blank"
-                rel="noreferrer"
-                className="font-bold text-white hover:text-[#E9A044] transition-colors inline-block"
-              >
-                UXG Studio
-              </a>
-              <p className="text-[11px] text-[#E4EDCE]/55 pt-2">© {currentYear} PR Enterprises</p>
+          {/* Bottom Legal & Credit Bar */}
+          <div className="pt-7 pb-6 sm:pb-0 sm:pr-16 flex flex-col sm:flex-row items-center justify-between gap-4 text-[12px] text-[#E4EBDD]/68">
+            <p>© {currentYear} PR Enterprises India. All rights reserved.</p>
+            <div className="flex flex-wrap items-center justify-center gap-5">
+              <Link to="/privacy-policy" className="hover:text-white transition-colors">
+                Privacy Policy
+              </Link>
+              <Link to="/terms-conditions" className="hover:text-white transition-colors">
+                Terms &amp; Conditions
+              </Link>
+              <span>
+                Designed &amp; Developed by{' '}
+                <a
+                  href="https://www.uxgstudio.in"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="font-semibold text-white hover:underline"
+                >
+                  UXG Studio
+                </a>
+              </span>
             </div>
           </div>
         </div>
@@ -120,7 +167,7 @@ export const SiteFooter: React.FC = () => {
         rel={siteConfig.whatsappNumber ? 'noreferrer' : undefined}
         aria-label="Connect with PR Enterprises on WhatsApp"
         title="Connect on WhatsApp"
-        className="fixed bottom-4 right-4 sm:bottom-5 sm:right-5 z-40 h-12 w-12 sm:h-13 sm:w-13 rounded-full bg-[#25D366] hover:bg-[#1fb858] text-white shadow-xl flex items-center justify-center transition-transform duration-200 hover:scale-105 border-2 border-white"
+        className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-40 h-12 w-12 sm:h-13 sm:w-13 rounded-full bg-[#25D366] hover:bg-[#1fb858] text-white shadow-xl flex items-center justify-center transition-transform duration-200 hover:scale-105"
       >
         <MessageCircle className="w-6 h-6 fill-white/15" />
       </Link>
