@@ -1,66 +1,61 @@
 import React, { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { ArrowRight, MapPin, PackageCheck } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { Link } from '../lib/router';
 import { featuredProducts } from '../data/siteData';
 
-const productMeta: Record<
+const productDetails: Record<
   string,
-  { belt: string; packing: string; shortName: string }
+  { shortName: string; belt: string; tagline: string }
 > = {
   grapes: {
     shortName: 'Grapes',
-    belt: 'Nashik & Sangli Vineyards, Maharashtra',
-    packing: 'Ventilated export cartons & punnets',
+    belt: 'Nashik & Sangli, Maharashtra',
+    tagline: 'Export-grade seedless green table grapes.',
   },
   pomegranates: {
     shortName: 'Pomegranates',
     belt: 'Maharashtra Orchard Belts',
-    packing: 'Cushioned count-graded export cartons',
+    tagline: 'Ruby-red arils, uniform count & export cartons.',
   },
   onions: {
     shortName: 'Red Onions',
-    belt: 'Nashik & Manmad Trading Hubs',
-    packing: 'Breathable mesh & leno bulk sacks',
+    belt: 'Nashik & Manmad Hubs',
+    tagline: 'Cured commercial red onions in breathable sacks.',
   },
   turmeric: {
     shortName: 'Turmeric',
-    belt: 'Sangli Spice Belt, Maharashtra',
-    packing: 'Moisture-protected PP woven / kraft sacks',
+    belt: 'Sangli Spice Belt',
+    tagline: 'Golden Indian turmeric for global processors.',
   },
   chillies: {
     shortName: 'Green Chillies',
-    belt: 'Maharashtra Agricultural Zones',
-    packing: 'Ventilated export cartons & bulk crates',
+    belt: 'Maharashtra Growing Zones',
+    tagline: 'Sorted fresh green chillies ready for dispatch.',
   },
 };
 
 export const ProductShowcase: React.FC = () => {
   const [activeIndex, setActiveIndex] = useState(0);
-  const activeProduct = featuredProducts[activeIndex] || featuredProducts[0];
-  const activeMeta = productMeta[activeProduct.id] || productMeta.grapes;
 
   return (
     <section aria-label="Export Product Showcase" className="bg-[#FFFFFF]">
-      {/* 1. Top Interactive 5-Commodity Strip */}
+      {/* Top Hairline 5-Product Navigation Strip */}
       <div className="border-y border-[#111111]/10 bg-[#FFFFFF]">
         <div className="mx-auto max-w-[1360px] px-4 sm:px-8 lg:px-10 py-3.5 lg:py-0">
-          <div
-            role="tablist"
-            aria-label="Select export product"
+          <nav
+            aria-label="Quick product links"
             className="flex flex-wrap lg:flex-nowrap items-center justify-center lg:justify-between gap-2 lg:gap-0 lg:divide-x lg:divide-[#111111]/12"
           >
             {featuredProducts.map((item, idx) => {
               const isSelected = idx === activeIndex;
-              const meta = productMeta[item.id];
+              const meta = productDetails[item.id];
               return (
                 <button
                   key={item.id}
                   type="button"
-                  role="tab"
-                  aria-selected={isSelected}
+                  onMouseEnter={() => setActiveIndex(idx)}
                   onClick={() => setActiveIndex(idx)}
-                  className={`relative px-4 py-2 lg:py-4 lg:flex-1 text-center rounded-full lg:rounded-none text-[11.5px] sm:text-[12px] font-bold uppercase tracking-[0.13em] transition-colors cursor-pointer whitespace-nowrap ${
+                  className={`relative px-4 py-1.5 lg:py-4 lg:flex-1 text-center rounded-full lg:rounded-none text-[11.5px] sm:text-[12px] font-bold uppercase tracking-[0.13em] transition-colors cursor-pointer whitespace-nowrap ${
                     isSelected
                       ? 'bg-[#142D20] text-white lg:bg-transparent lg:text-[#142D20]'
                       : 'bg-[#E4EBDD]/55 text-[#111111]/75 hover:text-[#111111] lg:bg-transparent'
@@ -79,143 +74,148 @@ export const ProductShowcase: React.FC = () => {
                 </button>
               );
             })}
-          </div>
+          </nav>
         </div>
       </div>
 
-      {/* 2. Interactive Editorial Spotlight Stage */}
-      <div className="mx-auto max-w-[1360px] px-5 sm:px-8 lg:px-10 py-10 sm:py-14 lg:py-16">
-        <div className="rounded-2xl border border-[#142D20]/12 bg-[#FFFFFF] overflow-hidden shadow-[0_12px_40px_rgba(20,45,32,0.06)] grid grid-cols-1 lg:grid-cols-12 items-stretch">
-          {/* Left: High-Impact Commodity Visual */}
-          <div className="lg:col-span-6 relative min-h-[300px] sm:min-h-[380px] lg:min-h-[460px] bg-[#E4EBDD] overflow-hidden">
-            <AnimatePresence mode="wait">
-              <motion.img
-                key={activeProduct.id}
-                src={activeProduct.image}
-                alt={activeProduct.imageAlt || activeProduct.name}
-                initial={{ opacity: 0.4, scale: 1.03 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0.4 }}
-                transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-                className="absolute inset-0 w-full h-full object-cover"
-              />
-            </AnimatePresence>
-
-            <div className="absolute top-4 left-4 z-10 inline-flex items-center gap-2 rounded-full bg-white/92 backdrop-blur-md px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-[0.14em] text-[#142D20] shadow-xs">
-              <span className="h-1.5 w-1.5 rounded-full bg-[#C51E28]" />
-              <span>
-                0{activeIndex + 1} / 0{featuredProducts.length} · {activeProduct.categoryLabel}
-              </span>
-            </div>
-          </div>
-
-          {/* Right: Editorial Details & Commercial Actions */}
-          <div className="lg:col-span-6 p-7 sm:p-10 lg:p-12 flex flex-col justify-between bg-[#FFFFFF]">
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={activeProduct.id}
-                initial={{ opacity: 0, y: 8 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -6 }}
-                transition={{ duration: 0.28 }}
-              >
-                <div className="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.18em] text-[#142D20] mb-3">
-                  <span className="h-1.5 w-5 bg-[#C51E28] inline-block" />
-                  <span>{activeProduct.categoryLabel} · Origin: {activeProduct.origin}</span>
-                </div>
-
-                <h2 className="font-display text-[34px] sm:text-[44px] lg:text-[48px] font-bold leading-[1.04] tracking-[-0.03em] text-[#111111]">
-                  {activeProduct.name}.
-                </h2>
-
-                <p className="mt-4 text-[15.5px] sm:text-[16.5px] leading-relaxed text-[#525852] max-w-[500px]">
-                  {activeProduct.description}
-                </p>
-
-                <div className="mt-7 grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-                  <div className="rounded-xl bg-[#E4EBDD]/55 border border-[#142D20]/10 p-4">
-                    <div className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.12em] text-[#142D20]">
-                      <MapPin className="w-3.5 h-3.5 text-[#C51E28]" />
-                      <span>Sourcing Belt</span>
-                    </div>
-                    <p className="mt-1.5 text-[13.5px] font-semibold text-[#111111] leading-snug">
-                      {activeMeta.belt}
-                    </p>
-                  </div>
-
-                  <div className="rounded-xl bg-[#E4EBDD]/55 border border-[#142D20]/10 p-4">
-                    <div className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.12em] text-[#142D20]">
-                      <PackageCheck className="w-3.5 h-3.5 text-[#142D20]" />
-                      <span>Export Packing</span>
-                    </div>
-                    <p className="mt-1.5 text-[13.5px] font-semibold text-[#111111] leading-snug">
-                      {activeMeta.packing}
-                    </p>
-                  </div>
-                </div>
-              </motion.div>
-            </AnimatePresence>
-
-            <div className="mt-8 pt-6 border-t border-[#111111]/10 flex flex-wrap items-center gap-4">
-              <Link
-                to={`/products/${activeProduct.id}`}
-                className="inline-flex items-center gap-2 rounded-md bg-[#142D20] px-6 py-3.5 text-[14px] font-semibold text-white hover:bg-[#1e422f] transition-colors group"
-              >
-                <span>Explore {activeMeta.shortName}</span>
-                <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5" />
-              </Link>
-              <Link
-                to={`/quote?product=${encodeURIComponent(activeProduct.name)}`}
-                className="inline-flex items-center gap-1.5 pb-1 border-b border-[#111111] text-[14px] font-semibold text-[#111111] hover:text-[#142D20] hover:border-[#C51E28] transition-colors"
-              >
-                <span>Request Bulk Quote</span>
-                <ArrowRight className="w-3.5 h-3.5" />
-              </Link>
-            </div>
-          </div>
-        </div>
-
-        {/* 3. Bottom 5-Commodity Selector Thumbnails */}
-        <div className="mt-4 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
+      {/* Desktop: 5-Panel Expanding Full-Bleed Photographic Showcase */}
+      <div className="mx-auto max-w-[1440px] p-2.5 sm:p-3 lg:p-4">
+        <div className="hidden lg:flex gap-2.5 h-[540px]">
           {featuredProducts.map((product, idx) => {
-            const isSelected = idx === activeIndex;
-            const meta = productMeta[product.id];
+            const isActive = idx === activeIndex;
+            const meta = productDetails[product.id];
             return (
-              <button
+              <div
                 key={product.id}
-                type="button"
-                aria-pressed={isSelected}
+                onMouseEnter={() => setActiveIndex(idx)}
                 onClick={() => setActiveIndex(idx)}
-                className={`group relative text-left rounded-xl border p-2.5 transition-all cursor-pointer flex items-center gap-3 ${
-                  idx === 4 ? 'col-span-2 sm:col-span-1' : ''
-                } ${
-                  isSelected
-                    ? 'bg-[#142D20] text-white border-[#142D20] shadow-sm'
-                    : 'bg-[#FFFFFF] text-[#111111] border-[#111111]/10 hover:border-[#142D20]/35 hover:bg-[#E4EBDD]/30'
+                className={`relative rounded-2xl overflow-hidden bg-[#142D20] cursor-pointer transition-[flex] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                  isActive ? 'flex-[2.8]' : 'flex-1'
                 }`}
               >
                 <img
                   src={product.image}
-                  alt={product.name}
-                  className="h-12 w-12 rounded-lg object-cover shrink-0"
+                  alt={product.imageAlt || product.name}
+                  className={`absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-out ${
+                    isActive ? 'scale-[1.03]' : 'scale-100'
+                  }`}
                 />
-                <div className="min-w-0">
-                  <p
-                    className={`text-[10px] font-bold uppercase tracking-[0.12em] ${
-                      isSelected ? 'text-[#E4EBDD]/75' : 'text-[#525852]'
+
+                {/* Subtle Luxury Gradient Overlay */}
+                <div
+                  aria-hidden="true"
+                  className={`absolute inset-0 transition-opacity duration-500 ${
+                    isActive
+                      ? 'bg-gradient-to-t from-[#142D20]/90 via-[#142D20]/25 to-transparent'
+                      : 'bg-gradient-to-t from-[#142D20]/85 via-[#142D20]/30 to-black/10'
+                  }`}
+                />
+
+                {/* Top Index Pill */}
+                <div className="absolute top-5 left-5 z-10 flex items-center gap-2">
+                  <span
+                    className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[10.5px] font-bold uppercase tracking-[0.14em] backdrop-blur-md transition-colors ${
+                      isActive
+                        ? 'bg-white text-[#142D20]'
+                        : 'bg-black/35 text-white/90 border border-white/15'
                     }`}
                   >
-                    0{idx + 1} · {product.categoryLabel.replace('Fresh ', '')}
-                  </p>
-                  <p
-                    className={`font-display text-[14.5px] font-bold truncate mt-0.5 ${
-                      isSelected ? 'text-white' : 'text-[#111111]'
-                    }`}
-                  >
-                    {meta?.shortName || product.name}
-                  </p>
+                    <span className="h-1.5 w-1.5 rounded-full bg-[#C51E28]" />
+                    0{idx + 1}
+                  </span>
+                  {isActive && (
+                    <span className="rounded-full bg-black/35 backdrop-blur-md border border-white/15 px-3 py-1 text-[10.5px] font-bold uppercase tracking-[0.14em] text-white">
+                      {product.categoryLabel}
+                    </span>
+                  )}
                 </div>
-              </button>
+
+                {/* Bottom Typography */}
+                <div className="absolute inset-x-0 bottom-0 z-10 p-6 lg:p-8">
+                  {isActive ? (
+                    <div className="max-w-[440px]">
+                      <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#E4EBDD]/85 mb-1.5">
+                        {meta?.belt}
+                      </p>
+                      <h2 className="font-display text-[38px] xl:text-[44px] font-bold leading-[1.03] tracking-[-0.03em] text-white">
+                        {product.name}.
+                      </h2>
+                      <p className="mt-2.5 text-[14.5px] text-[#E4EBDD]/90 leading-relaxed">
+                        {meta?.tagline}
+                      </p>
+
+                      <div className="mt-5 flex flex-wrap items-center gap-4">
+                        <Link
+                          to={`/products/${product.id}`}
+                          className="inline-flex items-center gap-2 rounded-md bg-white px-5 py-2.5 text-[13px] font-semibold text-[#142D20] hover:bg-[#E4EBDD] transition-colors"
+                        >
+                          <span>Explore Product</span>
+                          <ArrowRight className="w-3.5 h-3.5" />
+                        </Link>
+                        <Link
+                          to={`/quote?product=${encodeURIComponent(product.name)}`}
+                          className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-white border-b border-white/75 pb-0.5 hover:border-white"
+                        >
+                          <span>Request Quote</span>
+                          <ArrowRight className="w-3.5 h-3.5" />
+                        </Link>
+                      </div>
+                    </div>
+                  ) : (
+                    <div>
+                      <p className="text-[10px] font-bold uppercase tracking-[0.15em] text-[#E4EBDD]/75">
+                        {product.categoryLabel.replace('Fresh ', '')}
+                      </p>
+                      <h3 className="font-display text-[20px] font-bold text-white mt-0.5 leading-tight">
+                        {meta?.shortName || product.name}
+                      </h3>
+                    </div>
+                  )}
+                </div>
+              </div>
+            );
+          })}
+        </div>
+
+        {/* Mobile & Tablet: Full-Bleed Photographic Cards */}
+        <div className="grid lg:hidden grid-cols-1 sm:grid-cols-2 gap-3">
+          {featuredProducts.map((product, idx) => {
+            const meta = productDetails[product.id];
+            return (
+              <Link
+                key={product.id}
+                to={`/products/${product.id}`}
+                className={`group relative rounded-2xl overflow-hidden bg-[#142D20] flex items-end ${
+                  idx === 0 ? 'sm:col-span-2 min-h-[300px]' : 'min-h-[240px]'
+                }`}
+              >
+                <img
+                  src={product.image}
+                  alt={product.imageAlt || product.name}
+                  className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                />
+                <div
+                  aria-hidden="true"
+                  className="absolute inset-0 bg-gradient-to-t from-[#142D20]/90 via-[#142D20]/25 to-transparent"
+                />
+                <div className="relative z-10 p-5 w-full flex items-end justify-between gap-3">
+                  <div>
+                    <p className="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-[0.15em] text-[#E4EBDD]">
+                      <span className="h-1.5 w-1.5 rounded-full bg-[#C51E28]" />
+                      0{idx + 1} · {product.categoryLabel}
+                    </p>
+                    <h3 className="font-display text-[24px] font-bold text-white mt-1 leading-tight">
+                      {product.name}.
+                    </h3>
+                    <p className="text-[12.5px] text-[#E4EBDD]/85 mt-0.5">
+                      {meta?.belt}
+                    </p>
+                  </div>
+                  <span className="h-9 w-9 rounded-full bg-white text-[#142D20] flex items-center justify-center shrink-0">
+                    <ArrowRight className="w-4 h-4" />
+                  </span>
+                </div>
+              </Link>
             );
           })}
         </div>
