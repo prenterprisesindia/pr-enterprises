@@ -5,7 +5,9 @@ import { Link } from '../lib/router';
 
 interface HeroCampaignSlide {
   id: string;
+  shortLabel: string;
   label: string;
+  belt: string;
   image: string;
   alt: string;
 }
@@ -13,33 +15,43 @@ interface HeroCampaignSlide {
 const slides: HeroCampaignSlide[] = [
   {
     id: 'grapes',
+    shortLabel: 'Grapes',
     label: 'Green Grapes & Vineyards',
+    belt: 'Nashik & Sangli, Maharashtra',
     image: '/images/hero-vineyard.jpg',
     alt: 'Fresh green grapes in a sunlit Indian vineyard at golden hour',
   },
   {
     id: 'pomegranates',
+    shortLabel: 'Pomegranates',
     label: 'Pomegranates & Orchards',
+    belt: 'Maharashtra Orchard Belts',
     image: '/images/hero-pomegranate.jpg',
     alt: 'Ruby-red fresh Indian pomegranates growing in a sunlit orchard',
   },
   {
     id: 'onions',
+    shortLabel: 'Red Onions',
     label: 'Red Onions & Harvest Fields',
+    belt: 'Nashik & Manmad Hubs',
     image: '/images/hero-onions.jpg',
     alt: 'Freshly harvested glossy red Indian onions in sunlit wooden crates',
   },
   {
     id: 'turmeric',
+    shortLabel: 'Turmeric',
     label: 'Turmeric Cultivation & Harvest',
+    belt: 'Sangli Spice Belt',
     image: '/images/hero-turmeric.jpg',
     alt: 'Freshly harvested golden Indian turmeric beside a green turmeric field',
   },
   {
     id: 'chillies',
+    shortLabel: 'Green Chillies',
     label: 'Indian Green Chillies',
-    image: 'https://upload.wikimedia.org/wikipedia/commons/8/86/Green_chillies.jpg',
-    alt: 'Fresh glossy Indian green chillies (hari mirch) for commercial export',
+    belt: 'Maharashtra Growing Zones',
+    image: '/images/prod-chillies.jpg',
+    alt: 'Fresh glossy Indian green chillies for commercial export',
   },
 ];
 
@@ -131,12 +143,14 @@ export const CinematicHeroCarousel: React.FC = () => {
       />
 
       {/* FIXED Foreground Copy, CTAs & Minimal Controls */}
-      <div className="relative z-10 mx-auto max-w-[1360px] h-full px-5 sm:px-8 lg:px-10 flex flex-col justify-between py-12 sm:py-16 lg:py-[70px]">
-        <div className="my-auto max-w-[540px]">
-          <p className="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.18em] text-[#142D20] mb-4">
-            <span className="h-1.5 w-1.5 rounded-full bg-[#C51E28]" />
+      <div className="relative z-10 mx-auto max-w-[1360px] h-full px-5 sm:px-8 lg:px-10 flex flex-col justify-between py-10 sm:py-14 lg:py-[56px]">
+        <div className="my-auto max-w-[560px]">
+          <div className="inline-flex items-center gap-2.5 rounded-full bg-[#E4EBDD]/90 border border-[#142D20]/15 px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-[0.16em] text-[#142D20] mb-5">
+            <span className="h-2 w-2 rounded-full bg-[#C51E28]" />
             <span>India · Agricultural Exports</span>
-          </p>
+            <span className="text-[#142D20]/40">·</span>
+            <span>0{active + 1} / 0{slides.length} {slides[active].shortLabel}</span>
+          </div>
 
           <h1 className="font-display font-bold text-[#111111] text-[40px] sm:text-[52px] lg:text-[62px] leading-[1.03] tracking-[-0.03em]">
             Grown in India.
@@ -144,14 +158,15 @@ export const CinematicHeroCarousel: React.FC = () => {
             Ready for the World.
           </h1>
 
-          <p className="mt-4 sm:mt-5 text-[16px] sm:text-[18.5px] leading-[1.55] text-[#111111]/75 font-medium max-w-[430px]">
-            Fruits, vegetables and spices for global trade.
+          <p className="mt-4 sm:mt-5 text-[16px] sm:text-[18px] leading-[1.55] text-[#111111]/80 font-medium max-w-[460px]">
+            Export-grade grapes, pomegranates, red onions, turmeric, and green
+            chillies — prepared for global B2B trade.
           </p>
 
-          <div className="mt-7 sm:mt-8 flex flex-wrap items-center gap-5">
+          <div className="mt-7 flex flex-wrap items-center gap-4 sm:gap-5">
             <Link
               to="/quote"
-              className="inline-flex items-center gap-2 rounded-md bg-[#142D20] px-6 py-3.5 text-[14px] font-semibold text-white hover:bg-[#0e2017] transition-colors group shadow-xs"
+              className="inline-flex items-center gap-2 rounded-md bg-[#142D20] px-6 py-3.5 text-[14px] font-semibold text-white hover:bg-[#0e2017] transition-colors group shadow-sm"
             >
               <span>Request a Quote</span>
               <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5" />
@@ -165,13 +180,35 @@ export const CinematicHeroCarousel: React.FC = () => {
               <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5" />
             </Link>
           </div>
+
+          {/* Commercial Trust Strip */}
+          <div className="mt-7 pt-5 border-t border-[#111111]/12 grid grid-cols-3 gap-4 max-w-[460px]">
+            <div>
+              <p className="font-display text-[17px] sm:text-[19px] font-bold text-[#142D20]">
+                5 Products
+              </p>
+              <p className="text-[11.5px] text-[#525852]">Focused Portfolio</p>
+            </div>
+            <div>
+              <p className="font-display text-[17px] sm:text-[19px] font-bold text-[#142D20]">
+                Maharashtra
+              </p>
+              <p className="text-[11.5px] text-[#525852]">Nashik · Sangli · Manmad</p>
+            </div>
+            <div>
+              <p className="font-display text-[17px] sm:text-[19px] font-bold text-[#142D20]">
+                B2B Export
+              </p>
+              <p className="text-[11.5px] text-[#525852]">Global &amp; Domestic</p>
+            </div>
+          </div>
         </div>
 
-        {/* Bottom Control Rail: Progress Pills, Counter, Arrows, Pause + Active Crop Label */}
-        <div className="flex flex-wrap items-center justify-between gap-4 pt-6">
-          <div className="flex items-center gap-3">
+        {/* Bottom Control Rail: 5-Commodity Thumbnail Pills + Arrows + Active Campaign Card */}
+        <div className="flex flex-wrap items-center justify-between gap-4 pt-4">
+          <div className="flex flex-wrap items-center gap-2.5">
             <div
-              className="flex items-center gap-1.5 rounded-full bg-white/85 backdrop-blur-sm px-3 py-2 border border-[#111111]/10"
+              className="flex items-center gap-1.5 rounded-full bg-white/92 backdrop-blur-md p-1.5 border border-[#111111]/10 shadow-sm"
               role="tablist"
               aria-label="Choose campaign slide"
             >
@@ -185,12 +222,23 @@ export const CinematicHeroCarousel: React.FC = () => {
                     aria-selected={isActive}
                     aria-label={`Slide ${idx + 1}: ${s.label}`}
                     onClick={() => setActive(idx)}
-                    className={`h-1.5 rounded-full transition-all duration-300 cursor-pointer ${
+                    className={`inline-flex items-center gap-1.5 rounded-full transition-all duration-300 cursor-pointer ${
                       isActive
-                        ? 'w-7 bg-[#C51E28]'
-                        : 'w-2 bg-[#111111]/25 hover:bg-[#111111]/55'
+                        ? 'bg-[#142D20] text-white pl-1.5 pr-3 py-1'
+                        : 'p-1 hover:bg-[#E4EBDD]/70'
                     }`}
-                  />
+                  >
+                    <img
+                      src={s.image}
+                      alt=""
+                      className="h-6 w-6 rounded-full object-cover shrink-0"
+                    />
+                    {isActive && (
+                      <span className="text-[11.5px] font-semibold whitespace-nowrap">
+                        {s.shortLabel}
+                      </span>
+                    )}
+                  </button>
                 );
               })}
             </div>
@@ -200,7 +248,7 @@ export const CinematicHeroCarousel: React.FC = () => {
                 type="button"
                 onClick={prev}
                 aria-label="Previous slide"
-                className="h-8 w-8 rounded-full border border-[#111111]/18 bg-white/85 backdrop-blur-sm text-[#111111] hover:border-[#142D20] hover:bg-[#142D20] hover:text-white flex items-center justify-center transition-colors cursor-pointer"
+                className="h-8 w-8 rounded-full border border-[#111111]/18 bg-white/90 backdrop-blur-sm text-[#111111] hover:border-[#142D20] hover:bg-[#142D20] hover:text-white flex items-center justify-center transition-colors cursor-pointer"
               >
                 <ChevronLeft className="w-4 h-4" />
               </button>
@@ -208,7 +256,7 @@ export const CinematicHeroCarousel: React.FC = () => {
                 type="button"
                 onClick={next}
                 aria-label="Next slide"
-                className="h-8 w-8 rounded-full border border-[#111111]/18 bg-white/85 backdrop-blur-sm text-[#111111] hover:border-[#142D20] hover:bg-[#142D20] hover:text-white flex items-center justify-center transition-colors cursor-pointer"
+                className="h-8 w-8 rounded-full border border-[#111111]/18 bg-white/90 backdrop-blur-sm text-[#111111] hover:border-[#142D20] hover:bg-[#142D20] hover:text-white flex items-center justify-center transition-colors cursor-pointer"
               >
                 <ChevronRight className="w-4 h-4" />
               </button>
@@ -217,21 +265,27 @@ export const CinematicHeroCarousel: React.FC = () => {
                 onClick={() => setPaused((p) => !p)}
                 aria-label={paused ? 'Play slideshow' : 'Pause slideshow'}
                 title={paused ? 'Play slideshow' : 'Pause slideshow'}
-                className="h-8 w-8 rounded-full border border-[#111111]/18 bg-white/85 backdrop-blur-sm text-[#111111] hover:border-[#142D20] hover:bg-[#142D20] hover:text-white flex items-center justify-center transition-colors cursor-pointer"
+                className="h-8 w-8 rounded-full border border-[#111111]/18 bg-white/90 backdrop-blur-sm text-[#111111] hover:border-[#142D20] hover:bg-[#142D20] hover:text-white flex items-center justify-center transition-colors cursor-pointer"
               >
                 {paused ? <Play className="w-3.5 h-3.5" /> : <Pause className="w-3.5 h-3.5" />}
               </button>
             </div>
-
-            <span className="hidden sm:inline-block text-[12px] font-semibold text-[#111111]/70 tabular-nums pl-1">
-              0{active + 1} / 0{slides.length}
-            </span>
           </div>
 
-          <span className="hidden md:inline-flex items-center gap-2 rounded-full bg-white/85 backdrop-blur-sm border border-[#111111]/10 px-3.5 py-1.5 text-[12px] font-semibold text-[#111111]">
-            <span className="h-1.5 w-1.5 rounded-full bg-[#142D20]" />
-            {slides[active].label}
-          </span>
+          <Link
+            to={`/products/${slides[active].id}`}
+            className="hidden md:inline-flex items-center gap-3 rounded-xl bg-white/92 backdrop-blur-md border border-[#111111]/10 px-4 py-2.5 shadow-sm hover:border-[#142D20] transition-colors group"
+          >
+            <div>
+              <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-[#142D20]">
+                {slides[active].belt}
+              </p>
+              <p className="text-[13px] font-bold text-[#111111] group-hover:text-[#142D20]">
+                {slides[active].label}
+              </p>
+            </div>
+            <ArrowRight className="w-4 h-4 text-[#142D20] group-hover:translate-x-0.5 transition-transform" />
+          </Link>
         </div>
       </div>
     </section>
