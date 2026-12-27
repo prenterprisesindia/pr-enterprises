@@ -172,13 +172,21 @@ export const Header: React.FC = () => {
             })}
           </nav>
 
-          <Link
-            to="/quote"
-            className="inline-flex items-center gap-2 rounded-md bg-[#142D20] px-5 py-2.5 text-[13px] font-semibold text-white hover:bg-[#0e2017] transition-colors whitespace-nowrap group"
-          >
-            <span>Request a Quote</span>
-            <ArrowRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-0.5" />
-          </Link>
+          <div className="flex items-center gap-3">
+            <Link
+              to="/login"
+              className="inline-flex items-center gap-1.5 rounded-md border border-[#142D20]/25 px-4 py-2.5 text-[13px] font-semibold text-[#142D20] hover:bg-[#E4EBDD]/60 transition-colors whitespace-nowrap"
+            >
+              <span>Login</span>
+            </Link>
+            <Link
+              to="/quote"
+              className="inline-flex items-center gap-2 rounded-md bg-[#142D20] px-5 py-2.5 text-[13px] font-semibold text-white hover:bg-[#0e2017] transition-colors whitespace-nowrap group"
+            >
+              <span>Request a Quote</span>
+              <ArrowRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-0.5" />
+            </Link>
+          </div>
         </div>
 
         {/* Mobile Actions */}
@@ -386,13 +394,19 @@ export const Header: React.FC = () => {
               </Link>
             </nav>
 
-            <div className="pt-8">
+            <div className="pt-8 space-y-3">
               <Link
                 to="/quote"
                 className="w-full inline-flex items-center justify-center gap-2 rounded-md bg-[#142D20] px-6 py-3.5 text-[14.5px] font-semibold text-white"
               >
                 <span>Request a Quote</span>
                 <ArrowRight className="w-4 h-4" />
+              </Link>
+              <Link
+                to="/login"
+                className="w-full inline-flex items-center justify-center gap-2 rounded-md border border-[#142D20]/25 px-6 py-3 text-[14px] font-semibold text-[#142D20]"
+              >
+                <span>Admin Login</span>
               </Link>
             </div>
           </motion.div>

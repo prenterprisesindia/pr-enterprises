@@ -1,17 +1,44 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { Linkedin, Instagram, Facebook, Youtube, MessageCircle, Mail, Phone, MapPin } from 'lucide-react';
 import { siteConfig } from '../data/siteData';
 import { Link } from '../lib/router';
+import { supabase } from '../lib/supabase';
 
 export const SiteFooter: React.FC = () => {
   const currentYear = new Date().getFullYear();
+  const [socialUrls, setSocialUrls] = useState({
+    linkedin: siteConfig.social.linkedin || 'https://www.linkedin.com',
+    instagram: siteConfig.social.instagram || 'https://www.instagram.com',
+    facebook: siteConfig.social.facebook || 'https://www.facebook.com',
+    youtube: siteConfig.social.youtube || 'https://www.youtube.com',
+  });
+
+  useEffect(() => {
+    if (!supabase) return;
+    supabase
+      .from('site_settings')
+      .select('setting_value')
+      .eq('setting_key', 'social_links')
+      .maybeSingle()
+      .then(({ data }) => {
+        if (data?.setting_value) {
+          const val = data.setting_value as Record<string, string>;
+          setSocialUrls((prev) => ({
+            linkedin: val.linkedin?.trim() || prev.linkedin,
+            instagram: val.instagram?.trim() || prev.instagram,
+            facebook: val.facebook?.trim() || prev.facebook,
+            youtube: val.youtube?.trim() || prev.youtube,
+          }));
+        }
+      });
+  }, []);
 
   const configuredSocial = [
-    { label: 'LinkedIn', href: siteConfig.social.linkedin, Icon: Linkedin },
-    { label: 'Instagram', href: siteConfig.social.instagram, Icon: Instagram },
-    { label: 'Facebook', href: siteConfig.social.facebook, Icon: Facebook },
-    { label: 'YouTube', href: siteConfig.social.youtube, Icon: Youtube },
-  ].filter((item): item is { label: string; href: string; Icon: typeof Linkedin } => Boolean(item.href));
+    { label: 'LinkedIn', href: socialUrls.linkedin, Icon: Linkedin },
+    { label: 'Instagram', href: socialUrls.instagram, Icon: Instagram },
+    { label: 'Facebook', href: socialUrls.facebook, Icon: Facebook },
+    { label: 'YouTube', href: socialUrls.youtube, Icon: Youtube },
+  ];
 
   const whatsappText = encodeURIComponent(
     'Hello PR Enterprises, I would like to enquire about your agricultural products and export services.'
@@ -143,6 +170,9 @@ export const SiteFooter: React.FC = () => {
               </Link>
               <Link to="/terms-conditions" className="hover:text-white transition-colors">
                 Terms &amp; Conditions
+              </Link>
+              <Link to="/admin" className="hover:text-white transition-colors">
+                Admin
               </Link>
               <span>
                 Designed &amp; Developed by{' '}

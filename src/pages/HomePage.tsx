@@ -43,12 +43,42 @@ const capabilities = [
 ];
 
 const processSteps = [
-  { label: 'Buyer Enquiry', Icon: MessageSquare },
-  { label: 'Product Sourcing', Icon: Sprout },
-  { label: 'Quality Inspection', Icon: ShieldCheck },
-  { label: 'Processing & Packaging', Icon: Package },
-  { label: 'Documentation', Icon: FileText },
-  { label: 'Shipment Coordination', Icon: Truck },
+  {
+    label: 'Buyer Enquiry',
+    detail: 'Understanding product type, desired grade, packaging preference, volume, and destination port.',
+    Icon: MessageSquare,
+  },
+  {
+    label: 'Product Sourcing',
+    detail: 'Coordinating procurement across established agricultural growing belts in Maharashtra, India.',
+    Icon: Sprout,
+  },
+  {
+    label: 'Quality Inspection',
+    detail: 'Careful sorting, visual grading, and specification verification prior to packing.',
+    Icon: ShieldCheck,
+  },
+  {
+    label: 'Processing & Packaging',
+    detail: 'Product-appropriate export cartons, ventilated crates, or bulk agricultural sacks.',
+    Icon: Package,
+  },
+  {
+    label: 'Documentation',
+    detail: 'Preparing applicable commercial invoices, packing lists, and phytosanitary paperwork.',
+    Icon: FileText,
+  },
+  {
+    label: 'Shipment Coordination',
+    detail: 'Scheduled loading, port handover, and freight coordination from India to destination.',
+    Icon: Truck,
+  },
+];
+
+const locationHubs = [
+  { city: 'Nashik', focus: 'Green Grapes · Pomegranates · Red Onions' },
+  { city: 'Sangli', focus: 'Turmeric · Green Chillies · Green Grapes' },
+  { city: 'Manmad', focus: 'Red Onions · Regional Dispatch' },
 ];
 
 const homeFaqs = [
@@ -83,6 +113,8 @@ const homeFaqs = [
 ];
 
 export const HomePage: React.FC = () => {
+  const [activeStep, setActiveStep] = useState(0);
+  const [activeHub, setActiveHub] = useState(0);
   const [openFaq, setOpenFaq] = useState<number | null>(0);
   const [form, setForm] = useState({
     fullName: '',
@@ -192,77 +224,110 @@ export const HomePage: React.FC = () => {
         </div>
       </section>
 
-      {/* 4. Full-Width Cinematic Infrastructure Band — From Origin to Destination. */}
+      {/* 4. Full-Width Cinematic Infrastructure & Logistics Band — From Origin to Destination. */}
       <section
         aria-label="Infrastructure — From Origin to Destination"
-        className="relative w-full min-h-[420px] sm:min-h-[470px] lg:min-h-[500px] overflow-hidden bg-[#142D20] flex items-center"
+        className="relative w-full bg-[#142D20] text-white overflow-hidden"
       >
-        <img
-          src="/images/infra-facility.jpg"
-          alt="Agricultural sorting, grading and export packaging operations"
-          className="absolute inset-0 w-full h-full object-cover object-center"
-        />
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-r from-[#142D20]/94 via-[#142D20]/70 to-[#142D20]/20"
-        />
-
-        <div className="relative z-10 mx-auto w-full max-w-[1360px] px-5 sm:px-8 lg:px-10 py-16 sm:py-20">
-          <div className="max-w-[600px]">
+        <div className="mx-auto max-w-[1440px] grid grid-cols-1 lg:grid-cols-12 items-stretch min-h-[440px] lg:min-h-[480px]">
+          {/* Left Content Panel */}
+          <div className="lg:col-span-5 px-5 sm:px-8 lg:px-12 py-14 sm:py-16 lg:py-20 flex flex-col justify-center bg-[#142D20] relative z-10">
             <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#E4EBDD]/80 mb-3">
               Operations &amp; Handling
             </p>
-            <h2 className="font-display font-bold text-white text-[38px] sm:text-[48px] lg:text-[56px] leading-[1.04] tracking-[-0.03em]">
+            <h2 className="font-display font-bold text-white text-[36px] sm:text-[46px] lg:text-[52px] leading-[1.04] tracking-[-0.03em]">
               From Origin to
               <br />
               Destination.
             </h2>
-            <p className="mt-4 text-[15.5px] sm:text-[17px] leading-relaxed text-[#E4EBDD]/90 max-w-[490px]">
-              Structured sorting, grading, quality inspection, export packaging, storage, and
-              dispatch coordination for international and domestic trade.
+            <p className="mt-4 text-[15px] sm:text-[16px] leading-relaxed text-[#E4EBDD]/88 max-w-[440px]">
+              Structured sorting, grading, quality inspection, export packaging, storage, and sea
+              &amp; air dispatch coordination across fruits, vegetables, and spices.
             </p>
 
-            {/* Clean Inline Direct Links */}
-            <div className="mt-9 flex flex-wrap items-center gap-x-5 sm:gap-x-6 gap-y-3 text-[13px] sm:text-[13.5px] font-semibold text-white">
+            {/* Clean 2x2 Direct Links */}
+            <div className="mt-8 grid grid-cols-2 gap-x-6 gap-y-3.5 text-[13px] font-semibold text-white max-w-[380px]">
               {[
-                { label: 'Quality & Compliance', to: '/export-solutions' },
-                { label: 'Packaging Solutions', to: '/infrastructure' },
-                { label: 'Logistics', to: '/infrastructure' },
+                { label: 'Quality & Compliance', to: '/quality' },
+                { label: 'Packaging Solutions', to: '/packaging' },
+                { label: 'Logistics', to: '/logistics' },
                 { label: 'Infrastructure', to: '/infrastructure' },
-              ].map((link, idx) => (
+              ].map((link) => (
                 <Link
                   key={link.label}
                   to={link.to}
-                  className={`group inline-flex items-center gap-1.5 pb-1 border-b border-white/40 hover:border-white transition-colors ${
-                    idx > 0 ? 'sm:pl-6 sm:border-l sm:border-l-white/25' : ''
-                  }`}
+                  className="group inline-flex items-center gap-1.5 pb-1 border-b border-white/35 hover:border-white transition-colors w-fit"
                 >
                   <span>{link.label}</span>
                   <ArrowRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-0.5" />
                 </Link>
               ))}
             </div>
+          </div>
+
+          {/* Right 3-Panel Visual Story: Produce Handling → Harvest & Bulk Packing → Destination Ship */}
+          <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-3 gap-1.5 bg-[#0e2017] min-h-[260px] sm:min-h-[340px] lg:min-h-full">
+            <div className="relative min-h-[200px] sm:min-h-full overflow-hidden group">
+              <img
+                src="/images/about-sorting.jpg"
+                alt="Fresh fruits sorting and quality inspection"
+                className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#111111]/80 via-transparent to-transparent" />
+              <span className="absolute bottom-3 left-3 right-3 text-[11px] font-bold uppercase tracking-[0.12em] text-[#E4EBDD]">
+                Sorting &amp; Grading
+              </span>
             </div>
+
+            <div className="relative min-h-[200px] sm:min-h-full overflow-hidden group">
+              <img
+                src="/images/hero-onions.jpg"
+                alt="Bulk red onions and agricultural harvest crates"
+                className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#111111]/80 via-transparent to-transparent" />
+              <span className="absolute bottom-3 left-3 right-3 text-[11px] font-bold uppercase tracking-[0.12em] text-[#E4EBDD]">
+                Export Packing
+              </span>
+            </div>
+
+            <div className="relative min-h-[200px] sm:min-h-full overflow-hidden group">
+              <img
+                src="https://images.pexels.com/photos/262353/pexels-photo-262353.jpeg?auto=compress&cs=tinysrgb&w=1400"
+                alt="Container cargo ship at international export port"
+                className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#111111]/80 via-transparent to-transparent" />
+              <span className="absolute bottom-3 left-3 right-3 text-[11px] font-bold uppercase tracking-[0.12em] text-[#E4EBDD]">
+                Global Dispatch
+              </span>
+            </div>
+          </div>
         </div>
       </section>
 
-      {/* 5. Light Sage Green (#E4EBDD) — Capabilities, Export Workflow & Maharashtra Location */}
+      {/* 5. Light Sage Green (#E4EBDD) — Interactive Capabilities, Export Workflow & Maharashtra Location Card */}
       <section className="bg-[#E4EBDD] text-[#111111] py-18 sm:py-22 lg:py-24">
         <div className="mx-auto max-w-[1360px] px-5 sm:px-8 lg:px-10">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-start">
-            {/* Left Column: Capabilities + Connected 6-Step Export Workflow */}
-            <div className="lg:col-span-7 lg:pr-8 lg:border-r lg:border-[#142D20]/15">
-              {/* Supporting Business Capabilities */}
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 pb-10 border-b border-[#142D20]/12">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-stretch">
+            {/* Left Column: Elevated Capability Cards + Interactive 6-Stage Export Workflow */}
+            <div className="lg:col-span-7 flex flex-col justify-between gap-8">
+              {/* 3 Pure-White Capability Cards */}
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                 {capabilities.map((cap) => {
                   const Icon = cap.Icon;
                   return (
-                    <div key={cap.title}>
-                      <Icon className="w-5 h-5 text-[#142D20] mb-3" strokeWidth={1.7} />
-                      <h3 className="font-display text-[17px] font-bold text-[#111111]">
+                    <div
+                      key={cap.title}
+                      className="rounded-xl bg-[#FFFFFF] p-5 border border-[#142D20]/8 transition-transform duration-200 hover:-translate-y-0.5"
+                    >
+                      <span className="inline-flex h-10 w-10 rounded-lg bg-[#142D20] text-white items-center justify-center mb-3.5">
+                        <Icon className="w-5 h-5" strokeWidth={1.7} />
+                      </span>
+                      <h3 className="font-display text-[16px] font-bold text-[#111111]">
                         {cap.title}
                       </h3>
-                      <p className="mt-1.5 text-[13.5px] leading-relaxed text-[#525852]">
+                      <p className="mt-1.5 text-[13px] leading-relaxed text-[#525852]">
                         {cap.desc}
                       </p>
                     </div>
@@ -270,96 +335,143 @@ export const HomePage: React.FC = () => {
                 })}
               </div>
 
-              {/* Visually Connected 6-Step Export Workflow */}
-              <div className="pt-10">
-                <p className="eyebrow mb-2">Our Export Process</p>
-                <h2 className="font-display text-[26px] sm:text-[30px] font-bold text-[#111111] mb-8">
-                  Six Disciplined Stages.
-                </h2>
+              {/* Interactive 6-Stage Export Process Card */}
+              <div className="rounded-2xl bg-[#FFFFFF] border border-[#142D20]/8 p-6 sm:p-7 flex-1 flex flex-col justify-between">
+                <div>
+                  <div className="flex flex-wrap items-end justify-between gap-3 mb-6">
+                    <div>
+                      <p className="eyebrow mb-1.5">Our Export Process</p>
+                      <h2 className="font-display text-[24px] sm:text-[28px] font-bold text-[#111111]">
+                        Six Disciplined Stages.
+                      </h2>
+                    </div>
+                    <span className="text-[11.5px] font-semibold text-[#525852]">
+                      Select any stage to inspect
+                    </span>
+                  </div>
 
-                <div className="grid grid-cols-2 sm:grid-cols-3 gap-y-8 gap-x-4">
-                  {processSteps.map((step, idx) => {
-                    const Icon = step.Icon;
-                    return (
-                      <div key={step.label} className="relative flex flex-col items-start">
-                        <div className="flex items-center gap-3 w-full">
-                          <span className="h-12 w-12 rounded-full bg-[#FFFFFF] border border-[#142D20]/12 text-[#142D20] flex items-center justify-center shrink-0">
-                            <Icon className="w-5 h-5" strokeWidth={1.65} />
-                          </span>
-                          {idx < processSteps.length - 1 && (
+                  <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
+                    {processSteps.map((step, idx) => {
+                      const Icon = step.Icon;
+                      const isActive = activeStep === idx;
+                      return (
+                        <button
+                          key={step.label}
+                          type="button"
+                          onClick={() => setActiveStep(idx)}
+                          className={`group text-left rounded-xl p-3.5 border transition-all cursor-pointer ${
+                            isActive
+                              ? 'bg-[#142D20] text-white border-[#142D20] shadow-sm'
+                              : 'bg-[#E4EBDD]/40 text-[#111111] border-[#142D20]/8 hover:bg-[#E4EBDD]/80'
+                          }`}
+                        >
+                          <div className="flex items-center justify-between mb-2.5">
                             <span
-                              aria-hidden="true"
-                              className="hidden sm:block flex-1 h-px bg-[#142D20]/18"
-                            />
-                          )}
-                        </div>
-                        <p className="mt-3 text-[11px] font-bold uppercase tracking-[0.12em] text-[#525852]">
-                          0{idx + 1}
-                        </p>
-                        <p className="mt-0.5 text-[13.5px] font-semibold text-[#111111] leading-snug">
-                          {step.label}
-                        </p>
-                      </div>
-                    );
-                  })}
+                              className={`h-8 w-8 rounded-lg flex items-center justify-center ${
+                                isActive
+                                  ? 'bg-white/15 text-white'
+                                  : 'bg-white text-[#142D20]'
+                              }`}
+                            >
+                              <Icon className="w-4 h-4" strokeWidth={1.75} />
+                            </span>
+                            <span
+                              className={`text-[11px] font-bold tabular-nums ${
+                                isActive ? 'text-[#E4EBDD]' : 'text-[#C51E28]'
+                              }`}
+                            >
+                              0{idx + 1}
+                            </span>
+                          </div>
+                          <p className="text-[13px] font-bold leading-snug">{step.label}</p>
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+
+                {/* Active Stage Detail Strip */}
+                <div className="mt-5 pt-4 border-t border-[#111111]/10 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                  <p className="text-[13.5px] text-[#525852] leading-relaxed">
+                    <strong className="text-[#111111]">
+                      0{activeStep + 1}. {processSteps[activeStep].label}:
+                    </strong>{' '}
+                    {processSteps[activeStep].detail}
+                  </p>
+                  <Link
+                    to="/export-solutions"
+                    className="inline-flex items-center gap-1.5 text-[12.5px] font-bold text-[#142D20] hover:text-[#C51E28] shrink-0 transition-colors"
+                  >
+                    <span>Full Workflow</span>
+                    <ArrowRight className="w-3.5 h-3.5" />
+                  </Link>
                 </div>
               </div>
             </div>
 
-            {/* Right Column: Location — Maharashtra, India + Neutral World Map */}
-            <div className="lg:col-span-5 lg:pl-2">
-              <p className="eyebrow mb-2">Our Location</p>
-              <h2 className="font-display text-[30px] sm:text-[36px] font-bold text-[#111111] leading-[1.1]">
-                Maharashtra, India.
-              </h2>
-              <p className="mt-3 text-[14.5px] leading-relaxed text-[#525852]">
-                Coordinating sourcing and trade operations across key regional centers including{' '}
-                <strong className="text-[#111111]">Nashik, Sangli, and Manmad</strong>.
-              </p>
+            {/* Right Column: Elevated White Maharashtra Location Card */}
+            <div className="lg:col-span-5">
+              <div className="h-full rounded-2xl bg-[#FFFFFF] border border-[#142D20]/8 p-6 sm:p-8 flex flex-col justify-between">
+                <div>
+                  <p className="eyebrow mb-2">Our Location</p>
+                  <h2 className="font-display text-[28px] sm:text-[34px] font-bold text-[#111111] leading-[1.08]">
+                    Maharashtra, India.
+                  </h2>
 
-              {/* Honest Verified Location Slots */}
-              <div className="mt-5 grid grid-cols-1 sm:grid-cols-3 gap-3 text-[12px] text-[#111111]">
-                <div className="border-t border-[#142D20]/20 pt-2.5">
-                  <p className="font-bold">Registered Office</p>
-                  <p className="text-[#525852] mt-0.5">Address on enquiry</p>
+                  {/* Interactive City Selector Pills */}
+                  <div className="mt-4 flex flex-wrap gap-2">
+                    {locationHubs.map((hub, idx) => (
+                      <button
+                        key={hub.city}
+                        type="button"
+                        onClick={() => setActiveHub(idx)}
+                        className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-[12px] font-bold transition-colors cursor-pointer ${
+                          activeHub === idx
+                            ? 'bg-[#142D20] text-white'
+                            : 'bg-[#E4EBDD]/65 text-[#111111] hover:bg-[#E4EBDD]'
+                        }`}
+                      >
+                        <MapPin className="w-3 h-3 text-[#C51E28]" />
+                        <span>{hub.city}</span>
+                      </button>
+                    ))}
+                  </div>
+                  <p className="mt-2.5 text-[13px] text-[#525852]">
+                    <strong className="text-[#111111]">{locationHubs[activeHub].city} Hub:</strong>{' '}
+                    {locationHubs[activeHub].focus}
+                  </p>
                 </div>
-                <div className="border-t border-[#142D20]/20 pt-2.5">
-                  <p className="font-bold">Processing Facility</p>
-                  <p className="text-[#525852] mt-0.5">Verified on request</p>
-                </div>
-                <div className="border-t border-[#142D20]/20 pt-2.5">
-                  <p className="font-bold">Packaging Unit</p>
-                  <p className="text-[#525852] mt-0.5">Verified on request</p>
-                </div>
-              </div>
 
-              {/* Clean Natural Earth World Map (India Highlighted, Zero Fabricated Routes) */}
-              <div className="mt-6">
-                <WorldExportMap />
-                <p className="mt-1.5 text-[11px] text-[#525852] flex items-center gap-1.5">
-                  <MapPin className="w-3.5 h-3.5 text-[#C51E28] shrink-0" />
-                  Origin: India · Verified export destinations confirmed per enquiry
-                </p>
-              </div>
+                {/* Clean Framed Natural Earth World Map */}
+                <div className="my-5 rounded-xl bg-[#E4EBDD]/45 p-3 sm:p-4 border border-[#142D20]/8">
+                  <WorldExportMap />
+                  <p className="mt-2 text-[11px] text-[#525852] flex items-center gap-1.5">
+                    <span className="h-1.5 w-1.5 rounded-full bg-[#C51E28] shrink-0" />
+                    Origin: Maharashtra, India · Registered office &amp; facilities confirmed on enquiry
+                  </p>
+                </div>
 
-              {/* Direct Actions */}
-              <div className="mt-6 flex flex-wrap items-center gap-4">
-                <a
-                  href="https://www.google.com/maps/search/?api=1&query=Maharashtra,India"
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex items-center gap-2 rounded-md bg-[#142D20] px-5 py-2.5 text-[13px] font-semibold text-white hover:bg-[#0e2017] transition-colors"
-                >
-                  <span>Get Directions</span>
-                  <ExternalLink className="w-3.5 h-3.5" />
-                </a>
-                <Link
-                  to="/locations"
-                  className="inline-flex items-center gap-1.5 pb-1 border-b border-[#111111] text-[13px] font-semibold text-[#111111] hover:border-[#C51E28] transition-colors"
-                >
-                  <span>View Interactive Maps</span>
-                  <ArrowRight className="w-3.5 h-3.5" />
-                </Link>
+                {/* Direct Actions */}
+                <div className="flex flex-wrap items-center gap-4">
+                  <a
+                    href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
+                      `${locationHubs[activeHub].city}, Maharashtra, India`
+                    )}`}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-2 rounded-md bg-[#142D20] px-5 py-2.5 text-[13px] font-semibold text-white hover:bg-[#0e2017] transition-colors"
+                  >
+                    <span>Directions to {locationHubs[activeHub].city}</span>
+                    <ExternalLink className="w-3.5 h-3.5" />
+                  </a>
+                  <Link
+                    to="/locations"
+                    className="inline-flex items-center gap-1.5 pb-1 border-b border-[#111111] text-[13px] font-semibold text-[#111111] hover:border-[#C51E28] transition-colors"
+                  >
+                    <span>All Locations</span>
+                    <ArrowRight className="w-3.5 h-3.5" />
+                  </Link>
+                </div>
               </div>
             </div>
           </div>
