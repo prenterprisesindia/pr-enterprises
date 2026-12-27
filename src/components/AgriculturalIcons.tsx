@@ -4,31 +4,25 @@ interface IconProps {
   className?: string;
 }
 
-/** Official PR Enterprises India logo */
+/** Official PR Enterprises logo matching the mockup */
 export const PRLogo: React.FC<{ variant?: 'light' | 'dark' }> = ({ variant = 'dark' }) => {
-  const textColor = variant === 'light' ? 'text-[#F4F3E5]' : 'text-[#18231A]';
-  const subColor = variant === 'light' ? 'text-[#E4EDCE]/80' : 'text-[#60695D]';
+  const textColor = variant === 'light' ? 'text-white' : 'text-[#172716]';
 
   return (
     <span className="inline-flex items-center gap-3 select-none">
       <span
-        className={`flex h-11 w-11 items-center justify-center rounded-lg bg-white overflow-hidden shrink-0 border ${
-          variant === 'light' ? 'border-white/20 shadow-sm' : 'border-[#31552C]/12 shadow-xs'
+        className={`flex items-center justify-center shrink-0 overflow-hidden ${
+          variant === 'light' ? 'h-11 w-11 rounded-md bg-white p-1' : 'h-10 w-12'
         }`}
       >
         <img
           src="/images/pr-logo.png"
-          alt="PR Enterprises India Logo"
-          className="h-full w-full object-contain p-1"
+          alt="PR Enterprises Logo"
+          className="h-full w-full object-contain"
         />
       </span>
-      <span className="flex flex-col leading-none">
-        <span className={`font-display text-[17px] font-bold tracking-tight ${textColor}`}>
-          PR Enterprises
-        </span>
-        <span className={`text-[10.5px] font-medium uppercase tracking-[0.14em] mt-1 ${subColor}`}>
-          India · Agri Exports
-        </span>
+      <span className={`font-display text-[22px] font-bold tracking-tight leading-none ${textColor}`}>
+        PR Enterprises
       </span>
     </span>
   );
