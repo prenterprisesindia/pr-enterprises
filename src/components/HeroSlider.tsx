@@ -66,14 +66,12 @@ export const HeroSlider: React.FC = () => {
       {/* Slide Content */}
       <div className="relative z-10 mx-auto max-w-[1360px] h-full px-4 sm:px-6 lg:px-8 flex flex-col justify-center">
         <div className="max-w-[740px]">
-          <AnimatePresence mode="wait">
-            <motion.div
-              key={slide.id}
-              initial={{ opacity: 0, y: 18 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -12 }}
-              transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
-            >
+          <motion.div
+            key={slide.id}
+            initial={{ opacity: 0.4, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+          >
               <span className="inline-flex items-center gap-2.5 text-[12px] sm:text-[13px] font-semibold uppercase tracking-[0.16em] text-[#E4EDCE] mb-5">
                 <span className="h-[2px] w-7 bg-[#E9A044] inline-block" />
                 {slide.eyebrow}
@@ -105,7 +103,6 @@ export const HeroSlider: React.FC = () => {
                 )}
               </div>
             </motion.div>
-          </AnimatePresence>
         </div>
       </div>
 

@@ -40,40 +40,23 @@ export const siteConfig: SiteConfig = {
 };
 
 export const images = {
-  heroVineyard:
-    'https://images.unsplash.com/photo-1768113802208-199e43f42fc5?auto=format&fit=crop&w=2000&q=85',
-  heroOnions:
-    'https://images.pexels.com/photos/38088072/pexels-photo-38088072/free-photo-of-piles-of-fresh-red-and-brown-onions.jpeg?auto=compress&cs=tinysrgb&w=1800',
-  heroSpices:
-    'https://upload.wikimedia.org/wikipedia/commons/8/86/Green_chillies.jpg',
-  vineyardClassic:
-    'https://images.unsplash.com/photo-1563514227147-6d2ff665a6a0?auto=format&fit=crop&w=1800&q=85',
-  aboutFarm:
-    'https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1800&q=85',
-  grapes:
-    'https://images.unsplash.com/photo-1767416901084-59b701942448?auto=format&fit=crop&w=1400&q=85',
-  pomegranate:
-    'https://images.unsplash.com/photo-1664369957668-ebb2e54840ca?auto=format&fit=crop&w=1400&q=85',
-  onions:
-    'https://images.pexels.com/photos/38088072/pexels-photo-38088072/free-photo-of-piles-of-fresh-red-and-brown-onions.jpeg?auto=compress&cs=tinysrgb&w=1400',
-  turmeric:
-    'https://images.pexels.com/photos/39479939/pexels-photo-39479939.jpeg?auto=compress&cs=tinysrgb&w=1600',
-  chillies:
-    'https://upload.wikimedia.org/wikipedia/commons/8/86/Green_chillies.jpg',
-  spicesMix:
-    'https://images.pexels.com/photos/39479939/pexels-photo-39479939.jpeg?auto=compress&cs=tinysrgb&w=1200',
-  spicesContainers:
-    'https://upload.wikimedia.org/wikipedia/commons/8/86/Green_chillies.jpg',
-  warehousePallets:
-    'https://images.unsplash.com/photo-1672552226380-486fe900b322?auto=format&fit=crop&w=1600&q=85',
-  warehouseInterior:
-    'https://images.unsplash.com/photo-1721937127582-ed331de95a04?auto=format&fit=crop&w=1400&q=85',
-  bannerFarmland:
-    'https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=2000&q=85',
-  vegetablesHarvest:
-    'https://images.pexels.com/photos/38088072/pexels-photo-38088072/free-photo-of-piles-of-fresh-red-and-brown-onions.jpeg?auto=compress&cs=tinysrgb&w=1200',
-  redPepperDark:
-    'https://upload.wikimedia.org/wikipedia/commons/8/86/Green_chillies.jpg',
+  heroVineyard: '/images/hero-vineyard.jpg',
+  heroOnions: '/images/prod-onions.jpg',
+  heroSpices: '/images/prod-chillies.jpg',
+  vineyardClassic: '/images/hero-vineyard.jpg',
+  aboutFarm: '/images/about-sorting.jpg',
+  grapes: '/images/prod-grapes.jpg',
+  pomegranate: '/images/prod-pomegranates.jpg',
+  onions: '/images/prod-onions.jpg',
+  turmeric: '/images/prod-turmeric.jpg',
+  chillies: '/images/prod-chillies.jpg',
+  spicesMix: '/images/prod-turmeric.jpg',
+  spicesContainers: '/images/prod-chillies.jpg',
+  warehousePallets: '/images/infra-facility.jpg',
+  warehouseInterior: '/images/about-sorting.jpg',
+  bannerFarmland: '/images/locations-bg.jpg',
+  vegetablesHarvest: '/images/prod-onions.jpg',
+  redPepperDark: '/images/prod-chillies.jpg',
 };
 
 export interface HeroSlide {
