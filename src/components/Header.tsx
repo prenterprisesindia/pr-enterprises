@@ -92,9 +92,9 @@ export const Header: React.FC = () => {
           : 'border-b border-[#111111]/8'
       }`}
     >
-      <div className="mx-auto max-w-[1360px] px-5 sm:px-8 lg:px-10 h-[72px] flex items-center justify-between gap-4">
+      <div className="mx-auto max-w-[1360px] px-5 sm:px-8 lg:px-10 h-[72px] flex items-center justify-between lg:grid lg:grid-cols-[1fr_auto_1fr] lg:items-center gap-4">
         {/* Left: Clean Navigation Links on Desktop, Brand on Mobile */}
-        <div className="flex items-center gap-6">
+        <div className="flex items-center gap-6 lg:justify-self-start">
           <Link
             to="/"
             className="inline-flex lg:hidden items-center gap-2.5 shrink-0"
@@ -178,7 +178,7 @@ export const Header: React.FC = () => {
         {/* Center: Official PR Enterprises Logo */}
         <Link
           to="/"
-          className="hidden lg:inline-flex items-center gap-2.5 shrink-0 group"
+          className="hidden lg:inline-flex lg:justify-self-center items-center gap-2.5 shrink-0 group px-3"
           aria-label="PR Enterprises India — Home"
         >
           <img
@@ -192,7 +192,7 @@ export const Header: React.FC = () => {
         </Link>
 
         {/* Right: Phone + WhatsApp + Login + Pill CTA */}
-        <div className="hidden lg:flex items-center gap-2.5">
+        <div className="hidden lg:flex lg:justify-self-end items-center gap-2.5">
           {siteConfig.phone && (
             <a
               href={`tel:${siteConfig.phone.replace(/\s+/g, '')}`}

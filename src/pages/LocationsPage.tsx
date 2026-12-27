@@ -94,8 +94,8 @@ export const LocationsPage: React.FC = () => {
           <div className="lg:col-span-6">
             <div className="overflow-hidden rounded-xl border border-[#111111]/10 bg-[#E4EBDD]">
               <img
-                src="/images/about-sorting.jpg"
-                alt="PR Enterprises regional agricultural sorting and packing operations in Maharashtra"
+                src="/images/locations-bg.jpg"
+                alt="Lush Maharashtra agricultural farmland connecting Nashik, Sangli, and Manmad hubs"
                 className="w-full h-[320px] sm:h-[400px] object-cover"
               />
               <div className="bg-white border-t border-[#111111]/10 px-5 py-3.5 flex flex-wrap items-center justify-between gap-2 text-[12.5px]">

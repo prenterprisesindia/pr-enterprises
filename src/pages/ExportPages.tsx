@@ -114,8 +114,8 @@ export const PackagingPage: React.FC = () => (
         </div>
         <div className="lg:col-span-7">
           <img
-            src="/images/infra-facility.jpg"
-            alt="Agricultural export packaging line"
+            src="/images/hero-onions.jpg"
+            alt="Fresh red onions packed in commercial wooden export crates"
             className="w-full h-[380px] sm:h-[440px] object-cover"
           />
         </div>
@@ -377,8 +377,8 @@ export const ExportProcessPage: React.FC = () => {
           <div className="lg:col-span-6">
             <div className="overflow-hidden rounded-xl border border-[#111111]/10 bg-[#E4EBDD]">
               <img
-                src="/images/infra-facility.jpg"
-                alt="Export cartons and palletized agricultural consignments ready for dispatch"
+                src="/images/hero-turmeric.jpg"
+                alt="Golden Indian turmeric harvest prepared for export trade"
                 className="w-full h-[320px] sm:h-[420px] object-cover"
               />
               <div className="bg-white border-t border-[#111111]/10 px-5 py-3.5 flex flex-wrap items-center justify-between gap-2 text-[12.5px]">
@@ -532,8 +532,8 @@ export const ExportProcessPage: React.FC = () => {
           >
             <div className="h-[220px] overflow-hidden">
               <img
-                src="/images/about-sorting.jpg"
-                alt="Produce sorting and quality inspection"
+                src="/images/hero-pomegranate.jpg"
+                alt="Sunlit ruby-red pomegranates inspected for export quality"
                 className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
               />
             </div>
@@ -564,8 +564,8 @@ export const ExportProcessPage: React.FC = () => {
           >
             <div className="h-[220px] overflow-hidden">
               <img
-                src="/images/infra-facility.jpg"
-                alt="Export packaging and pallet staging"
+                src="/images/hero-chillies.jpg"
+                alt="Fresh green chillies harvested in woven baskets for export packing"
                 className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
               />
             </div>
@@ -596,8 +596,8 @@ export const ExportProcessPage: React.FC = () => {
           >
             <div className="h-[220px] overflow-hidden">
               <img
-                src="/images/locations-bg.jpg"
-                alt="Agricultural sourcing and regional dispatch network"
+                src="https://images.pexels.com/photos/262353/pexels-photo-262353.jpeg?auto=compress&cs=tinysrgb&w=1400"
+                alt="Container cargo ship departing international export port"
                 className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
               />
             </div>

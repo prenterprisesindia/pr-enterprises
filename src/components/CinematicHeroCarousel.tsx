@@ -50,8 +50,8 @@ const slides: HeroCampaignSlide[] = [
     shortLabel: 'Green Chillies',
     label: 'Indian Green Chillies',
     belt: 'Maharashtra Growing Zones',
-    image: '/images/prod-chillies.jpg',
-    alt: 'Fresh glossy Indian green chillies for commercial export',
+    image: '/images/hero-chillies.jpg',
+    alt: 'Fresh glossy Indian green chillies (hari mirch) harvested in woven baskets at golden hour',
   },
 ];
 
@@ -224,7 +224,7 @@ export const CinematicHeroCarousel: React.FC = () => {
           >
             <div className="flex items-center gap-3.5">
               <img
-                src="/images/about-sorting.jpg"
+                src="/images/hero-onions.jpg"
                 alt="Full export cycle from origin to packaging"
                 className="h-14 w-20 rounded-xl object-cover shrink-0"
               />

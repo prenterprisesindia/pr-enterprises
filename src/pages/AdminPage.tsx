@@ -539,8 +539,8 @@ export const AdminPage: React.FC = () => {
         {/* Left Brand & Security Panel */}
         <div className="lg:col-span-6 relative bg-[#142D20] text-white overflow-hidden flex flex-col justify-between p-8 sm:p-12 lg:p-16">
           <img
-            src="/images/hero-vineyard.jpg"
-            alt="PR Enterprises agricultural export operations"
+            src="/images/hero-pomegranate.jpg"
+            alt="Sunlit Indian pomegranate orchard"
             className="absolute inset-0 w-full h-full object-cover opacity-25"
           />
           <div className="relative z-10">

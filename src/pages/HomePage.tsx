@@ -252,8 +252,8 @@ export const HomePage: React.FC = () => {
             <div className="lg:col-span-7 relative">
               <div className="relative rounded-2xl overflow-hidden bg-[#E4EBDD] border border-[#2D4722]/10">
                 <img
-                  src="/images/about-sorting.jpg"
-                  alt="PR Enterprises sorting, grading and export preparation line"
+                  src="/images/hero-turmeric.jpg"
+                  alt="Freshly harvested golden Indian turmeric and agricultural field"
                   className="w-full h-[320px] sm:h-[400px] lg:h-[430px] object-cover"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#1F3316]/65 via-transparent to-transparent" />
@@ -305,83 +305,92 @@ export const HomePage: React.FC = () => {
         </div>
       </section>
 
-      {/* 4. Full-Width Cinematic Infrastructure & Logistics Band — From Origin to Destination. */}
+      {/* 4. Dark Forest-Green Export Operations & Global Dispatch Showcase */}
       <section
         aria-label="Infrastructure — From Origin to Destination"
-        className="relative w-full bg-[#142D20] text-white overflow-hidden"
+        className="bg-[#142D20] text-white py-14 sm:py-18 lg:py-20"
       >
-        <div className="mx-auto max-w-[1440px] grid grid-cols-1 lg:grid-cols-12 items-stretch min-h-[440px] lg:min-h-[480px]">
-          {/* Left Content Panel */}
-          <div className="lg:col-span-5 px-5 sm:px-8 lg:px-12 py-14 sm:py-16 lg:py-20 flex flex-col justify-center bg-[#142D20] relative z-10">
-            <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#E4EBDD]/80 mb-3">
-              Operations &amp; Handling
-            </p>
-            <h2 className="font-display font-bold text-white text-[36px] sm:text-[46px] lg:text-[52px] leading-[1.04] tracking-[-0.03em]">
-              From Origin to
-              <br />
-              Destination.
-            </h2>
-            <p className="mt-4 text-[15px] sm:text-[16px] leading-relaxed text-[#E4EBDD]/88 max-w-[440px]">
-              Structured sorting, grading, quality inspection, export packaging, storage, and sea
-              &amp; air dispatch coordination across fruits, vegetables, and spices.
-            </p>
+        <div className="mx-auto max-w-[1360px] px-5 sm:px-8 lg:px-10">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+            {/* Left Editorial Narrative & 4 Direct Links */}
+            <div className="lg:col-span-5">
+              <p className="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.18em] text-[#E4EBDD]/80 mb-3">
+                <span className="h-1.5 w-5 bg-[#C51E28] inline-block" />
+                Operations &amp; Handling
+              </p>
+              <h2 className="font-display font-bold text-white text-[34px] sm:text-[44px] lg:text-[48px] leading-[1.05] tracking-[-0.025em]">
+                From Indian Farms to Global Ports.
+              </h2>
+              <p className="mt-4 text-[15.5px] leading-relaxed text-[#E4EBDD]/85 max-w-[440px]">
+                Every consignment moves through disciplined sorting, export-grade
+                packing, phytosanitary paperwork, and scheduled sea or air dispatch.
+              </p>
 
-            {/* Clean 2x2 Direct Links */}
-            <div className="mt-8 grid grid-cols-2 gap-x-6 gap-y-3.5 text-[13px] font-semibold text-white max-w-[380px]">
-              {[
-                { label: 'Quality & Compliance', to: '/quality' },
-                { label: 'Packaging Solutions', to: '/packaging' },
-                { label: 'Logistics', to: '/logistics' },
-                { label: 'Infrastructure', to: '/infrastructure' },
-              ].map((link) => (
-                <Link
-                  key={link.label}
-                  to={link.to}
-                  className="group inline-flex items-center gap-1.5 pb-1 border-b border-white/35 hover:border-white transition-colors w-fit"
-                >
-                  <span>{link.label}</span>
-                  <ArrowRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-0.5" />
-                </Link>
-              ))}
-            </div>
-          </div>
-
-          {/* Right 3-Panel Visual Story: Produce Handling → Harvest & Bulk Packing → Destination Ship */}
-          <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-3 gap-1.5 bg-[#0e2017] min-h-[260px] sm:min-h-[340px] lg:min-h-full">
-            <div className="relative min-h-[200px] sm:min-h-full overflow-hidden group">
-              <img
-                src="/images/about-sorting.jpg"
-                alt="Fresh fruits sorting and quality inspection"
-                className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#111111]/80 via-transparent to-transparent" />
-              <span className="absolute bottom-3 left-3 right-3 text-[11px] font-bold uppercase tracking-[0.12em] text-[#E4EBDD]">
-                Sorting &amp; Grading
-              </span>
+              <div className="mt-7 flex flex-wrap gap-2.5">
+                {[
+                  { label: 'Quality & Compliance', to: '/quality' },
+                  { label: 'Packaging Solutions', to: '/packaging' },
+                  { label: 'Logistics & Shipping', to: '/logistics' },
+                  { label: 'Infrastructure', to: '/infrastructure' },
+                ].map((item) => (
+                  <Link
+                    key={item.label}
+                    to={item.to}
+                    className="inline-flex items-center gap-1.5 rounded-full bg-white/10 hover:bg-white hover:text-[#142D20] border border-white/15 px-4 py-2 text-[12.5px] font-semibold text-white transition-colors"
+                  >
+                    <span>{item.label}</span>
+                    <ArrowRight className="w-3.5 h-3.5" />
+                  </Link>
+                ))}
+              </div>
             </div>
 
-            <div className="relative min-h-[200px] sm:min-h-full overflow-hidden group">
-              <img
-                src="/images/hero-onions.jpg"
-                alt="Bulk red onions and agricultural harvest crates"
-                className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#111111]/80 via-transparent to-transparent" />
-              <span className="absolute bottom-3 left-3 right-3 text-[11px] font-bold uppercase tracking-[0.12em] text-[#E4EBDD]">
-                Export Packing
-              </span>
-            </div>
+            {/* Right Visual Operations Bento */}
+            <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-12 gap-4">
+              <div className="sm:col-span-7 relative rounded-2xl overflow-hidden min-h-[280px] sm:min-h-[340px] bg-[#0e2017]">
+                <img
+                  src="https://images.pexels.com/photos/262353/pexels-photo-262353.jpeg?auto=compress&cs=tinysrgb&w=1400"
+                  alt="Container cargo ship departing international export port"
+                  className="w-full h-full object-cover"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#142D20]/85 via-transparent to-transparent" />
+                <div className="absolute bottom-4 left-4 right-4">
+                  <p className="text-[10.5px] font-bold uppercase tracking-[0.14em] text-[#E4EBDD]">
+                    Global Sea &amp; Port Dispatch
+                  </p>
+                  <p className="font-display text-[18px] font-bold text-white mt-0.5">
+                    Container-Ready Export Logistics
+                  </p>
+                </div>
+              </div>
 
-            <div className="relative min-h-[200px] sm:min-h-full overflow-hidden group">
-              <img
-                src="https://images.pexels.com/photos/262353/pexels-photo-262353.jpeg?auto=compress&cs=tinysrgb&w=1400"
-                alt="Container cargo ship at international export port"
-                className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#111111]/80 via-transparent to-transparent" />
-              <span className="absolute bottom-3 left-3 right-3 text-[11px] font-bold uppercase tracking-[0.12em] text-[#E4EBDD]">
-                Global Dispatch
-              </span>
+              <div className="sm:col-span-5 flex flex-col gap-4">
+                <div className="flex-1 rounded-2xl bg-white/10 border border-white/15 p-5 flex flex-col justify-between">
+                  <Globe2 className="w-6 h-6 text-[#E4EBDD]" />
+                  <div>
+                    <p className="font-display text-[18px] font-bold text-white">
+                      Reefer &amp; Dry Dispatch
+                    </p>
+                    <p className="mt-1 text-[13px] text-[#E4EBDD]/80 leading-relaxed">
+                      Temperature-managed and ventilated container coordination matched
+                      to produce shelf life.
+                    </p>
+                  </div>
+                </div>
+
+                <div className="flex-1 rounded-2xl bg-[#E4EBDD] text-[#142D20] p-5 flex flex-col justify-between">
+                  <ShieldCheck className="w-6 h-6 text-[#142D20]" />
+                  <div>
+                    <p className="font-display text-[18px] font-bold text-[#142D20]">
+                      Full Export Paperwork
+                    </p>
+                    <p className="mt-1 text-[13px] text-[#142D20]/80 leading-relaxed">
+                      Commercial invoice, packing list, phytosanitary &amp; origin
+                      certificates.
+                    </p>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
         </div>
@@ -390,9 +399,9 @@ export const HomePage: React.FC = () => {
       {/* 5. Light Sage Green (#E4EBDD) — Interactive Capabilities, Export Workflow & Maharashtra Location Card */}
       <section className="bg-[#E4EBDD] text-[#111111] py-18 sm:py-22 lg:py-24">
         <div className="mx-auto max-w-[1360px] px-5 sm:px-8 lg:px-10">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-stretch">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-stretch">
             {/* Left Column: Elevated Capability Cards + Interactive 6-Stage Export Workflow */}
-            <div className="lg:col-span-7 flex flex-col justify-between gap-8">
+            <div className="lg:col-span-6 flex flex-col justify-between gap-6">
               {/* 3 Pure-White Capability Cards */}
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                 {capabilities.map((cap) => {
@@ -491,8 +500,8 @@ export const HomePage: React.FC = () => {
             </div>
 
             {/* Right Column: Elevated White Maharashtra Location Card */}
-            <div className="lg:col-span-5">
-              <div className="h-full rounded-2xl bg-[#FFFFFF] border border-[#142D20]/8 p-6 sm:p-8 flex flex-col justify-between">
+            <div className="lg:col-span-6">
+              <div className="h-full rounded-2xl bg-[#FFFFFF] border border-[#142D20]/8 p-6 sm:p-7 flex flex-col justify-between">
                 <div>
                   <p className="eyebrow mb-2">Our Location</p>
                   <h2 className="font-display text-[28px] sm:text-[34px] font-bold text-[#111111] leading-[1.08]">
@@ -508,7 +517,7 @@ export const HomePage: React.FC = () => {
                         onClick={() => setActiveHub(idx)}
                         className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-[12px] font-bold transition-colors cursor-pointer ${
                           activeHub === idx
-                            ? 'bg-[#142D20] text-white'
+                            ? 'bg-[#2D4722] text-white'
                             : 'bg-[#E4EBDD]/65 text-[#111111] hover:bg-[#E4EBDD]'
                         }`}
                       >
@@ -523,10 +532,18 @@ export const HomePage: React.FC = () => {
                   </p>
                 </div>
 
-                {/* Clean Framed Natural Earth World Map */}
-                <div className="my-5 rounded-xl bg-[#E4EBDD]/45 p-3 sm:p-4 border border-[#142D20]/8">
-                  <WorldExportMap />
-                  <p className="mt-2 text-[11px] text-[#525852] flex items-center gap-1.5">
+                {/* Large Interactive World & Maharashtra Atlas */}
+                <div className="my-5">
+                  <WorldExportMap
+                    activeHubId={locationHubs[activeHub].city.toLowerCase()}
+                    onSelectHub={(id) => {
+                      const idx = locationHubs.findIndex(
+                        (h) => h.city.toLowerCase() === id
+                      );
+                      if (idx >= 0) setActiveHub(idx);
+                    }}
+                  />
+                  <p className="mt-2.5 text-[11.5px] text-[#525852] flex items-center gap-1.5">
                     <span className="h-1.5 w-1.5 rounded-full bg-[#C51E28] shrink-0" />
                     Origin: Maharashtra, India · Registered office &amp; facilities confirmed on enquiry
                   </p>
@@ -540,7 +557,7 @@ export const HomePage: React.FC = () => {
                     )}`}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center gap-2 rounded-md bg-[#142D20] px-5 py-2.5 text-[13px] font-semibold text-white hover:bg-[#0e2017] transition-colors"
+                    className="inline-flex items-center gap-2 rounded-full bg-[#2D4722] px-5 py-2.5 text-[13px] font-semibold text-white hover:bg-[#142D20] transition-colors"
                   >
                     <span>Directions to {locationHubs[activeHub].city}</span>
                     <ExternalLink className="w-3.5 h-3.5" />

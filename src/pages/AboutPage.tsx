@@ -157,8 +157,8 @@ export const AboutPage: React.FC = () => {
           >
             <div className="relative overflow-hidden rounded-xl border border-[#111111]/10 bg-[#E4EBDD]">
               <img
-                src="/images/hero-vineyard.jpg"
-                alt="Sunlit Maharashtra vineyard rows cultivating export-grade green grapes"
+                src="/images/hero-pomegranate.jpg"
+                alt="Sunlit Indian pomegranate orchard cultivating export-grade produce"
                 className="w-full h-[320px] sm:h-[420px] object-cover"
               />
               <div className="bg-white/95 backdrop-blur-sm border-t border-[#111111]/10 px-5 py-3.5 flex flex-wrap items-center justify-between gap-2 text-[12.5px]">
@@ -287,15 +287,15 @@ export const AboutPage: React.FC = () => {
           <div className="lg:col-span-6 grid grid-cols-2 gap-4">
             <div className="col-span-2 overflow-hidden rounded-xl border border-[#111111]/10">
               <img
-                src="/images/about-sorting.jpg"
-                alt="Produce sorting and visual inspection line"
+                src="/images/hero-turmeric.jpg"
+                alt="Freshly harvested golden Indian turmeric in agricultural field"
                 className="w-full h-[250px] sm:h-[290px] object-cover"
               />
             </div>
             <div className="overflow-hidden rounded-xl border border-[#111111]/10">
               <img
-                src="/images/infra-facility.jpg"
-                alt="Export packaging and palletized warehouse staging"
+                src="/images/hero-onions.jpg"
+                alt="Freshly harvested red onions in commercial wooden crates"
                 className="w-full h-full min-h-[160px] object-cover"
               />
             </div>
